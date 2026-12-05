@@ -43,7 +43,8 @@ fun AppScreen(vm: TvViewModel) {
     }
 
     BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)) {
-        val multi = state.multi.takeIf { state.mode == Mode.MultiView }
+        // The grid keeps playing behind the picker when the picker was opened from it.
+        val multi = state.multi.takeIf { state.mode == Mode.MultiView || state.mode == Mode.MultiPicker }
         val layout = multi?.let { multiLayout(it.channels.size, maxWidth, maxHeight) }
 
         if (state.mode == Mode.Guide) {

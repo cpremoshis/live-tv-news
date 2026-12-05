@@ -124,7 +124,9 @@ fun MultiPicker(
     val canStart = count >= 2
 
     LaunchedEffect(Unit) {
-        val i = channels.indexOfFirst { it.id == state.current?.id }.coerceAtLeast(0)
+        // Start on the highlighted tile's channel when opened from the grid.
+        val startId = state.multi?.let { it.channels[it.focus].id } ?: state.current?.id
+        val i = channels.indexOfFirst { it.id == startId }.coerceAtLeast(0)
         listState.scrollToItem((i - 2).coerceAtLeast(0))
         withFrameNanos { }
         runCatching { rowFocus[i].requestFocus() }

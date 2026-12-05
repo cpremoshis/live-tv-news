@@ -3,6 +3,8 @@ package com.livenews.tv.player
 import android.content.Context
 import android.util.Log
 import androidx.annotation.OptIn
+import androidx.media3.common.C
+import androidx.media3.common.Format
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
@@ -11,11 +13,14 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
+import androidx.media3.exoplayer.DecoderReuseEvaluation
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import androidx.media3.exoplayer.mediacodec.MediaCodecUtil
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import com.livenews.tv.BuildConfig
 import com.livenews.tv.data.Channel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -117,9 +122,47 @@ class LivePlayer(
         }
     }
 
+    /** Debug builds: which rendition each player actually decodes, and how many frames it drops. */
+    private val statsListener = object : AnalyticsListener {
+        override fun onVideoInputFormatChanged(
+            eventTime: AnalyticsListener.EventTime,
+            format: Format,
+            decoderReuseEvaluation: DecoderReuseEvaluation?,
+        ) {
+            Log.i(STATS_TAG, "${channel?.id} video ${format.width}x${format.height} " +
+                "${format.frameRate}fps ${format.bitrate / 1000}kbps ${format.codecs}")
+        }
+    }
+    private var statsJob: Job? = null
+
     init {
         player.addListener(listener)
         player.playWhenReady = true
+        if (BuildConfig.DEBUG) {
+            player.addAnalyticsListener(statsListener)
+            statsJob = scope.launch {
+                var lastRendered = 0
+                var lastDropped = 0
+                var lastSkipped = 0
+                while (true) {
+                    delay(10_000)
+                    val c = player.videoDecoderCounters ?: continue
+                    c.ensureUpdated()
+                    val rendered = c.renderedOutputBufferCount
+                    val dropped = c.droppedBufferCount
+                    val skipped = c.skippedOutputBufferCount
+                    if (rendered < lastRendered || dropped < lastDropped || skipped < lastSkipped) {
+                        lastRendered = 0; lastDropped = 0; lastSkipped = 0
+                    }
+                    Log.i(STATS_TAG, "${channel?.id} last 10s: rendered ${rendered - lastRendered}, " +
+                        "dropped ${dropped - lastDropped}, skipped ${skipped - lastSkipped}, " +
+                        "audio ${if (audioEnabled) "on" else "off"}")
+                    lastRendered = rendered
+                    lastDropped = dropped
+                    lastSkipped = skipped
+                }
+            }
+        }
     }
 
     /** Tune to [ch]. No-op if it is already loaded, unless [force] is set. */
@@ -159,12 +202,23 @@ class LivePlayer(
             .build()
     }
 
-    fun setVolume(volume: Float) {
-        player.volume = volume
+    private var audioEnabled = true
+
+    /**
+     * Mute by disabling the audio track rather than zeroing the volume, so a muted multi-view
+     * tile doesn't decode, sync and mix audio nobody hears. Re-enabling costs a brief gap.
+     */
+    fun setAudioEnabled(enabled: Boolean) {
+        if (enabled == audioEnabled) return
+        audioEnabled = enabled
+        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+            .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, !enabled)
+            .build()
     }
 
     fun release() {
         retryJob?.cancel()
+        statsJob?.cancel()
         player.removeListener(listener)
         player.release()
     }
@@ -212,6 +266,7 @@ class LivePlayer(
 
     private companion object {
         const val TAG = "LivePlayer"
+        const val STATS_TAG = "LiveStats"
         const val USER_AGENT =
             "Mozilla/5.0 (Linux; Android 12; Android TV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
     }

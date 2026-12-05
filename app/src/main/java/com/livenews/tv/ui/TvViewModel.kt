@@ -210,8 +210,15 @@ class TvViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** RIGHT on a right-hand tile: reopen the picker over the grid, ticked with the grid's channels. */
+    private fun openMultiPickerFromGrid() {
+        val multi = _state.value.multi ?: return
+        _state.update { it.copy(mode = Mode.MultiPicker, multiPicks = multi.channels.map { ch -> ch.id }) }
+    }
+
+    /** LEFT/BACK in the picker: back to the grid if it was opened from one, else full screen. */
     fun closeMultiPicker() {
-        _state.update { it.copy(mode = Mode.Watching) }
+        _state.update { it.copy(mode = if (it.multi != null) Mode.MultiView else Mode.Watching) }
     }
 
     fun toggleMultiPick(ch: Channel) {
@@ -237,22 +244,29 @@ class TvViewModel(app: Application) : AndroidViewModel(app) {
     private fun startMultiView(channels: List<Channel>) {
         previewJob?.cancel()
         bannerJob?.cancel()
-        releaseTiles()
+        // When changing an open grid, channels that stay keep their running players.
+        val old = _state.value.multi
+        val reusable = old?.channels.orEmpty().zip(old?.players.orEmpty())
+            .mapNotNull { (ch, p) -> p?.let { ch.id to it } }
+            .toMap(mutableMapOf())
         val (w, h) = if (channels.size <= 2) 1280 to 720 else 960 to 540
         // The main player keeps whichever chosen channel it is already showing.
         var mainIndex = channels.indexOfFirst { it.id == livePlayer.channel?.id }
         if (mainIndex < 0) {
-            mainIndex = 0
-            livePlayer.play(channels[0])
+            mainIndex = channels.indexOfFirst { it.id !in reusable }.takeIf { it >= 0 } ?: 0
+            livePlayer.play(channels[mainIndex])
         }
         livePlayer.setMaxVideoSize(w, h)
         val players = channels.mapIndexed { i, ch ->
-            if (i == mainIndex) null else LivePlayer(getApplication(), viewModelScope, tile = true).apply {
-                setMaxVideoSize(w, h)
-                play(ch)
-            }
+            if (i == mainIndex) null
+            else (reusable.remove(ch.id) ?: LivePlayer(getApplication(), viewModelScope, tile = true).apply { play(ch) })
+                .apply { setMaxVideoSize(w, h) }
         }
-        val multi = MultiViewState(channels, players, focus = mainIndex)
+        reusable.values.forEach { it.release() }
+        // Keep the highlight (and sound) on the same channel if it is still in the grid.
+        val focusId = old?.let { it.channels[it.focus].id }
+        val focus = channels.indexOfFirst { it.id == focusId }.takeIf { it >= 0 } ?: mainIndex
+        val multi = MultiViewState(channels, players, focus = focus)
         applyMultiAudio(multi)
         _state.update {
             it.copy(mode = Mode.MultiView, multi = multi, returnToMulti = null, bannerVisible = false)
@@ -263,8 +277,14 @@ class TvViewModel(app: Application) : AndroidViewModel(app) {
     fun multiArrow(dx: Int, dy: Int) {
         val multi = _state.value.multi ?: return
         val count = multi.channels.size
+        // RIGHT with nothing further right: reopen the picker to change the channels.
+        val atRightEdge = multi.focus % 2 == 1 || (count == 3 && multi.focus == 2)
+        if (dx > 0 && atRightEdge && !multi.moving) {
+            openMultiPickerFromGrid()
+            return
+        }
         val next = if (count == 3 && multi.focus == 2) {
-            // Centred bottom tile: UP goes to the top-left tile; LEFT/RIGHT do nothing.
+            // Centred bottom tile: UP goes to the top-left tile; LEFT does nothing.
             if (dy < 0) 0 else return
         } else {
             val col = (multi.focus % 2 + dx).coerceIn(0, 1)
@@ -345,7 +365,7 @@ class TvViewModel(app: Application) : AndroidViewModel(app) {
     private fun leaveMultiView() {
         releaseTiles()
         livePlayer.clearMaxVideoSize()
-        livePlayer.setVolume(1f)
+        livePlayer.setAudioEnabled(true)
         _state.update { it.copy(multi = null) }
     }
 
@@ -353,11 +373,10 @@ class TvViewModel(app: Application) : AndroidViewModel(app) {
         _state.value.multi?.players?.forEach { it?.release() }
     }
 
-    /** Sound follows the highlighted tile; everything else is muted. */
+    /** Sound follows the highlighted tile; the others have their audio track switched off. */
     private fun applyMultiAudio(multi: MultiViewState) {
         multi.players.forEachIndexed { i, p ->
-            val volume = if (i == multi.focus) 1f else 0f
-            if (p == null) livePlayer.setVolume(volume) else p.setVolume(volume)
+            (p ?: livePlayer).setAudioEnabled(i == multi.focus)
         }
     }
 
