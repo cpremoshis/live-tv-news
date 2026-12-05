@@ -1,0 +1,218 @@
+package com.livenews.tv.player
+
+import android.content.Context
+import android.util.Log
+import androidx.annotation.OptIn
+import androidx.media3.common.MediaItem
+import androidx.media3.common.MimeTypes
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.DefaultDataSource
+import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.exoplayer.DefaultLoadControl
+import androidx.media3.exoplayer.DefaultRenderersFactory
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
+import androidx.media3.exoplayer.mediacodec.MediaCodecUtil
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import com.livenews.tv.data.Channel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+
+sealed interface PlaybackStatus {
+    data object Idle : PlaybackStatus
+    data object Loading : PlaybackStatus
+    data object Playing : PlaybackStatus
+    data class Retrying(val secondsLeft: Int) : PlaybackStatus
+}
+
+/**
+ * Wraps a single ExoPlayer for live HLS channels.
+ *
+ * On a playback error it moves to the channel's next backup URL; once every URL has failed
+ * it waits (3s, 6s, 12s, 24s, then 30s) and starts again from the first URL.
+ *
+ * [tile] players (extra multi-view feeds) use smaller buffers to save memory.
+ */
+@OptIn(UnstableApi::class)
+class LivePlayer(
+    context: Context,
+    private val scope: CoroutineScope,
+    tile: Boolean = false,
+) {
+
+    private val httpFactory = DefaultHttpDataSource.Factory()
+        .setUserAgent(USER_AGENT)
+        .setAllowCrossProtocolRedirects(true)
+        .setConnectTimeoutMs(10_000)
+        .setReadTimeoutMs(15_000)
+
+    /**
+     * The emulator's host-accelerated "goldfish" video decoder mishandles resolution changes
+     * (new frames are drawn into part of the surface, leaving the previous channel visible).
+     * On the emulator only, prefer the platform software decoders instead.
+     */
+    private val codecSelector = MediaCodecSelector { mimeType, requiresSecure, requiresTunneling ->
+        val all = MediaCodecUtil.getDecoderInfos(mimeType, requiresSecure, requiresTunneling)
+        if (!DeviceCaps.isEmulator) all else all.filterNot { it.name.contains("goldfish") }.ifEmpty { all }
+    }
+
+    val player: ExoPlayer = ExoPlayer.Builder(
+        context,
+        DefaultRenderersFactory(context).setMediaCodecSelector(codecSelector),
+    )
+        .setMediaSourceFactory(DefaultMediaSourceFactory(DefaultDataSource.Factory(context, httpFactory)))
+        .apply {
+            if (tile) {
+                setLoadControl(
+                    DefaultLoadControl.Builder()
+                        .setBufferDurationsMs(4_000, 10_000, 1_500, 2_500)
+                        .build()
+                )
+            }
+        }
+        .build()
+
+    private val _status = MutableStateFlow<PlaybackStatus>(PlaybackStatus.Idle)
+    val status: StateFlow<PlaybackStatus> = _status.asStateFlow()
+
+    /** The channel currently loaded into the player (may be a guide preview). */
+    var channel: Channel? = null
+        private set
+
+    private var streamIndex = 0
+    private var failedRounds = 0
+    private var retryJob: Job? = null
+    private var stopped = false
+
+    private val listener = object : Player.Listener {
+        override fun onPlaybackStateChanged(playbackState: Int) {
+            when (playbackState) {
+                Player.STATE_BUFFERING ->
+                    if (_status.value !is PlaybackStatus.Retrying) _status.value = PlaybackStatus.Loading
+                Player.STATE_READY -> {
+                    _status.value = PlaybackStatus.Playing
+                    failedRounds = 0
+                }
+                // A live stream should never end; treat it like a failure and reconnect.
+                Player.STATE_ENDED -> onStreamFailed()
+                Player.STATE_IDLE -> Unit
+            }
+        }
+
+        override fun onPlayerError(error: PlaybackException) {
+            if (error.errorCode == PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW) {
+                player.seekToDefaultPosition()
+                player.prepare()
+                return
+            }
+            Log.w(TAG, "Playback error on ${channel?.id} stream #$streamIndex: ${error.errorCodeName}", error)
+            onStreamFailed()
+        }
+    }
+
+    init {
+        player.addListener(listener)
+        player.playWhenReady = true
+    }
+
+    /** Tune to [ch]. No-op if it is already loaded, unless [force] is set. */
+    fun play(ch: Channel, force: Boolean = false) {
+        if (!force && ch.id == channel?.id && player.playbackState != Player.STATE_IDLE) return
+        channel = ch
+        streamIndex = 0
+        failedRounds = 0
+        startCurrent()
+    }
+
+    /** Called when the app goes to the background: frees the decoder and network. */
+    fun stop() {
+        stopped = true
+        retryJob?.cancel()
+        player.stop()
+        _status.value = PlaybackStatus.Idle
+    }
+
+    /** Called when the app returns: reconnects to the live edge of the last channel. */
+    fun resume() {
+        if (!stopped) return
+        stopped = false
+        channel?.let { play(it, force = true) }
+    }
+
+    /** Cap the video resolution (multi-view tiles don't need full HD). */
+    fun setMaxVideoSize(width: Int, height: Int) {
+        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+            .setMaxVideoSize(width, height)
+            .build()
+    }
+
+    fun clearMaxVideoSize() {
+        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+            .clearVideoSizeConstraints()
+            .build()
+    }
+
+    fun setVolume(volume: Float) {
+        player.volume = volume
+    }
+
+    fun release() {
+        retryJob?.cancel()
+        player.removeListener(listener)
+        player.release()
+    }
+
+    private fun startCurrent() {
+        retryJob?.cancel()
+        val ch = channel ?: return
+        _status.value = PlaybackStatus.Loading
+        Log.i(TAG, "Loading ${ch.id} stream #$streamIndex: ${ch.streams[streamIndex]}")
+        player.setMediaItem(
+            MediaItem.Builder()
+                .setUri(ch.streams[streamIndex])
+                .setMimeType(mimeTypeFor(ch.streams[streamIndex]))
+                .setMediaId(ch.id)
+                .build()
+        )
+        player.prepare()
+        player.play()
+    }
+
+    /** DASH for .mpd URLs; everything else is HLS (many HLS URLs lack a .m3u8 extension). */
+    private fun mimeTypeFor(url: String): String =
+        if (android.net.Uri.parse(url).path.orEmpty().endsWith(".mpd", ignoreCase = true)) MimeTypes.APPLICATION_MPD
+        else MimeTypes.APPLICATION_M3U8
+
+    private fun onStreamFailed() {
+        val ch = channel ?: return
+        if (streamIndex + 1 < ch.streams.size) {
+            streamIndex++
+            startCurrent()
+            return
+        }
+        streamIndex = 0
+        failedRounds++
+        val waitSeconds = (3 shl (failedRounds - 1).coerceAtMost(4)).coerceAtMost(30)
+        retryJob?.cancel()
+        retryJob = scope.launch {
+            for (s in waitSeconds downTo 1) {
+                _status.value = PlaybackStatus.Retrying(s)
+                delay(1_000)
+            }
+            startCurrent()
+        }
+    }
+
+    private companion object {
+        const val TAG = "LivePlayer"
+        const val USER_AGENT =
+            "Mozilla/5.0 (Linux; Android 12; Android TV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+    }
+}

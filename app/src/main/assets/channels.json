@@ -1,0 +1,1107 @@
+{
+  "version": 2,
+  "updated": "2026-12-05",
+  "categories": [
+    {
+      "id": "africa",
+      "name": "Africa"
+    },
+    {
+      "id": "americas",
+      "name": "Americas"
+    },
+    {
+      "id": "asia",
+      "name": "Asia-Pacific"
+    },
+    {
+      "id": "business",
+      "name": "Business"
+    },
+    {
+      "id": "europe",
+      "name": "Europe"
+    },
+    {
+      "id": "middle-east",
+      "name": "Middle East"
+    },
+    {
+      "id": "us",
+      "name": "US"
+    }
+  ],
+  "channels": [
+    {
+      "id": "africanews-en",
+      "number": 101,
+      "name": "Africanews",
+      "category": "africa",
+      "country": "Republic of the Congo",
+      "language": "English",
+      "logo": "https://i.imgur.com/5UxU4zc.png",
+      "source": "official",
+      "streams": [
+        "https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8"
+      ]
+    },
+    {
+      "id": "africanews-fr",
+      "number": 102,
+      "name": "Africanews Français",
+      "category": "africa",
+      "country": "Republic of the Congo",
+      "language": "French",
+      "logo": "https://i.imgur.com/5UxU4zc.png",
+      "source": "official",
+      "streams": [
+        "https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/index.m3u8"
+      ]
+    },
+    {
+      "id": "medi1-afrique",
+      "number": 103,
+      "name": "Medi1 TV Afrique",
+      "category": "africa",
+      "country": "Morocco",
+      "language": "French",
+      "logo": "https://i.imgur.com/a20DHnj.png",
+      "source": "official",
+      "streams": [
+        "https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-afrique_tm7tu45/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "medi1-arabic",
+      "number": 104,
+      "name": "Medi1 TV Arabic",
+      "category": "africa",
+      "country": "Morocco",
+      "language": "Arabic",
+      "logo": "https://i.imgur.com/3YsZPY6.jpeg",
+      "source": "official",
+      "streams": [
+        "https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-arabic_g90v4ec/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "medi1-maghreb",
+      "number": 105,
+      "name": "Medi1 TV Maghreb",
+      "category": "africa",
+      "country": "Morocco",
+      "language": "Arabic / French",
+      "logo": "https://i.imgur.com/F5OFQsp.jpeg",
+      "source": "official",
+      "streams": [
+        "https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-maghreb_jnbspmg/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "sabc-news",
+      "number": 106,
+      "name": "SABC News",
+      "category": "africa",
+      "country": "South Africa",
+      "language": "English",
+      "logo": "https://i.imgur.com/liLta8j.png",
+      "source": "official",
+      "streams": [
+        "https://sabconetanw.cdn.mangomolo.com/news/smil:news.stream.smil/chunklist_b3500000_t64MTA4MHA=.m3u8"
+      ]
+    },
+    {
+      "id": "global-news",
+      "number": 201,
+      "name": "Global News",
+      "category": "americas",
+      "country": "Canada",
+      "language": "English",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Global_News_%282022%29.svg/960px-Global_News_%282022%29.svg.png",
+      "source": "official",
+      "streams": [
+        "https://live.corusdigitaldev.com/groupd/live/49a91e7f-1023-430f-8d66-561055f3d0f7/live.isml/.m3u8"
+      ]
+    },
+    {
+      "id": "telesur-es",
+      "number": 202,
+      "name": "teleSUR",
+      "category": "americas",
+      "country": "Venezuela",
+      "language": "Spanish",
+      "logo": "https://i.imgur.com/P50VjRX.png",
+      "source": "official",
+      "streams": [
+        "https://mblesmain01.telesur.ultrabase.net/mbliveMain/480p/chunklist.m3u8"
+      ]
+    },
+    {
+      "id": "telesur-en",
+      "number": 203,
+      "name": "teleSUR English",
+      "category": "americas",
+      "country": "Venezuela",
+      "language": "English",
+      "logo": "https://i.imgur.com/P50VjRX.png",
+      "source": "official",
+      "streams": [
+        "https://mblenmain01.telesur.ultrabase.net/mblivev3/480p/chunklist_w1521468058.m3u8"
+      ]
+    },
+    {
+      "id": "abc-news-au",
+      "number": 301,
+      "name": "ABC News Australia",
+      "category": "asia",
+      "country": "Australia",
+      "language": "English",
+      "logo": "https://i.imgur.com/BrW7gk8.png",
+      "source": "official",
+      "streams": [
+        "https://abc-news-dmd-streams-1.akamaized.net/out/v1/abc83881886746b0802dc3e7ca2bc792/index.m3u8"
+      ]
+    },
+    {
+      "id": "arirang",
+      "number": 302,
+      "name": "Arirang",
+      "category": "asia",
+      "country": "South Korea",
+      "language": "English",
+      "logo": "https://i.imgur.com/Asu5pE9.png",
+      "source": "official",
+      "streams": [
+        "https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "cctv-4",
+      "number": 303,
+      "name": "CCTV-4",
+      "category": "asia",
+      "country": "China",
+      "language": "Mandarin",
+      "logo": "https://i.imgur.com/HGLFdfk.png",
+      "source": "restream",
+      "streams": [
+        "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/cctv_4/live.livx/playlist.m3u8",
+        "http://74.91.26.218:82/live/cctv4hd.m3u8",
+        "https://cdnbarinas.tvzamora.com/cctv/index.m3u8",
+        "https://h5cul1yar48um3t.wcetv.com/hls/cctv4.m3u8"
+      ]
+    },
+    {
+      "id": "cctv-13",
+      "number": 304,
+      "name": "CCTV-13",
+      "category": "asia",
+      "country": "China",
+      "language": "Mandarin",
+      "logo": "https://i.imgur.com/6MTar6J.png",
+      "source": "restream",
+      "streams": [
+        "http://74.91.26.218:82/live/cctv13hd.m3u8"
+      ]
+    },
+    {
+      "id": "cgtn",
+      "number": 305,
+      "name": "CGTN",
+      "category": "asia",
+      "country": "China",
+      "language": "English",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/CGTN.svg/960px-CGTN.svg.png",
+      "source": "official",
+      "streams": [
+        "https://hlspackager.akamaized.net/live/DB/CGTN_ENGLISH/HLS/CGTN_ENGLISH.m3u8",
+        "https://amg00405-rakutentv-cgtn-rakuten-i9tar.amagi.tv/master.m3u8",
+        "https://english-livetx.cgtn.com/hls/yypdyyctzb_hd.m3u8",
+        "https://english-livebkali.cgtn.com/live/encgtn.m3u8"
+      ]
+    },
+    {
+      "id": "cgtn-arabic",
+      "number": 306,
+      "name": "CGTN Arabic",
+      "category": "asia",
+      "country": "China",
+      "language": "Arabic",
+      "logo": "https://i.imgur.com/AkFFrS7.png",
+      "source": "official",
+      "streams": [
+        "https://arabic-liveali.cgtn.com/hls/LSveq57bErWLinBnxosqjisZ220802LSTefTAS9zc9mpU08y3np9TH220802cd/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "cgtn-documentary",
+      "number": 307,
+      "name": "CGTN Documentary",
+      "category": "asia",
+      "country": "China",
+      "language": "English",
+      "logo": "https://i.imgur.com/JHv0WxM.png",
+      "source": "official",
+      "streams": [
+        "https://english-livebkali.cgtn.com/live/doccgtn.m3u8",
+        "https://hlspackager.akamaized.net/live/DB/CGTN_DOCUMENTARY/HLS/CGTN_DOCUMENTARY.m3u8",
+        "https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8"
+      ]
+    },
+    {
+      "id": "cgtn-es",
+      "number": 308,
+      "name": "CGTN Español",
+      "category": "asia",
+      "country": "China",
+      "language": "Spanish",
+      "logo": "https://i.imgur.com/Poz3xfi.png",
+      "source": "official",
+      "streams": [
+        "https://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd/playlist.m3u8",
+        "https://amg01314-cgtn-amg01314c3-rakuten-uk-1318.playouts.now.amagi.tv/cgtn-es-rakuten/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "cgtn-fr",
+      "number": 309,
+      "name": "CGTN Français",
+      "category": "asia",
+      "country": "China",
+      "language": "French",
+      "logo": "https://i.imgur.com/BwhledK.png",
+      "source": "official",
+      "streams": [
+        "https://francais-liveali.cgtn.com/hls/LSvev95OuFZtKLc6CeKEFYXj220802LSTeV6PO0Ut9r71Uq3k5goCA220802cd/playlist.m3u8",
+        "https://amg01314-cgtn-amg01314c2-rakuten-us-1319.playouts.now.amagi.tv/cgtn-fr-rakuten/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "cgtn-ru",
+      "number": 310,
+      "name": "CGTN Russian",
+      "category": "asia",
+      "country": "China",
+      "language": "Russian",
+      "logo": "https://i.imgur.com/nDWkCmL.png",
+      "source": "official",
+      "streams": [
+        "https://russian-liveali.cgtn.com/hls/LSvexABhNipibK5KRuUkvHZ7220802LSTeze9o8tdFXMHsb1VosgoT220802cd/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "cna",
+      "number": 311,
+      "name": "CNA",
+      "category": "asia",
+      "country": "Singapore",
+      "language": "English",
+      "logo": "https://i.imgur.com/awIDugE.png",
+      "source": "official",
+      "streams": [
+        "https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8"
+      ]
+    },
+    {
+      "id": "dd-india",
+      "number": 312,
+      "name": "DD India",
+      "category": "asia",
+      "country": "India",
+      "language": "English",
+      "logo": "https://i.imgur.com/45uptR8.png",
+      "source": "official",
+      "streams": [
+        "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/ceda14583477426aa162a65392d8ea07/index.m3u8"
+      ]
+    },
+    {
+      "id": "dd-news",
+      "number": 313,
+      "name": "DD News",
+      "category": "asia",
+      "country": "India",
+      "language": "Hindi",
+      "logo": "https://i.imgur.com/H4f9R7n.png",
+      "source": "official",
+      "streams": [
+        "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/0811cd8c37ca4c409d5385a6cd2fa18b/index.m3u8"
+      ]
+    },
+    {
+      "id": "india-today",
+      "number": 314,
+      "name": "India Today",
+      "category": "asia",
+      "country": "India",
+      "language": "English",
+      "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/India_Today.png",
+      "source": "official",
+      "streams": [
+        "https://indiatodaylive.akamaized.net/hls/live/2014320/indiatoday/indiatodaylive/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "ndtv-24x7",
+      "number": 315,
+      "name": "NDTV 24x7",
+      "category": "asia",
+      "country": "India",
+      "language": "English",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/NDTV_247.svg/960px-NDTV_247.svg.png",
+      "source": "official",
+      "streams": [
+        "https://ndtv24x7elemarchana.akamaized.net/hls/live/2003678/ndtv24x7/master.m3u8"
+      ]
+    },
+    {
+      "id": "nhk-world",
+      "number": 316,
+      "name": "NHK World-Japan",
+      "category": "asia",
+      "country": "Japan",
+      "language": "English",
+      "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/NHK_World_Japan.png",
+      "source": "official",
+      "streams": [
+        "https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8",
+        "https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8",
+        "https://media-osa.hls.nhkworld.jp/hls/w/live/master.m3u8"
+      ]
+    },
+    {
+      "id": "nhk-world-premium",
+      "number": 317,
+      "name": "NHK World Premium",
+      "category": "asia",
+      "country": "Japan",
+      "language": "Japanese",
+      "logo": "https://i.imgur.com/4ESi2La.png",
+      "source": "official",
+      "streams": [
+        "https://media-tyo.hls.nhkworld.jp/hls/wp/live/master.m3u8"
+      ]
+    },
+    {
+      "id": "wion",
+      "number": 318,
+      "name": "WION",
+      "category": "asia",
+      "country": "India",
+      "language": "English",
+      "logo": "https://i.imgur.com/Wc5Z3iS.png",
+      "source": "official",
+      "streams": [
+        "https://d7x8z4yuq42qn.cloudfront.net/index_1.m3u8"
+      ]
+    },
+    {
+      "id": "asharq-news",
+      "number": 401,
+      "name": "Asharq News",
+      "category": "business",
+      "country": "Saudi Arabia",
+      "language": "Arabic",
+      "logo": "https://i.imgur.com/bqRC3sl.png",
+      "source": "official",
+      "streams": [
+        "https://live-news.asharq.com/asharq.m3u8",
+        "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-asharq/10ae30c64e21402c8116a7fb1e5aa789/index.m3u8"
+      ]
+    },
+    {
+      "id": "bloomberg-us",
+      "number": 402,
+      "name": "Bloomberg TV",
+      "category": "business",
+      "country": "United States",
+      "language": "English",
+      "logo": "https://i.imgur.com/OuogLHx.png",
+      "source": "official",
+      "streams": [
+        "https://www.bloomberg.com/media-manifest/streams/us.m3u8"
+      ]
+    },
+    {
+      "id": "bbc-news",
+      "number": 501,
+      "name": "BBC News",
+      "category": "europe",
+      "country": "United Kingdom",
+      "language": "English",
+      "logo": "https://i.imgur.com/vSz2WEp.png",
+      "source": "official",
+      "streams": [
+        "https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/mobile_wifi_main_hd_abr_v2.m3u8",
+        "https://b638a299.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQkJDTmV3c19ITFM/playlist.m3u8",
+        "https://pb-iiczlgfysam0q.akamaized.net/v1/amcnetworks_bbcnews_1/samsungheadend_us/latest/main/hls/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "bbc-arabic",
+      "number": 502,
+      "name": "BBC News Arabic",
+      "category": "europe",
+      "country": "United Kingdom",
+      "language": "Arabic",
+      "logo": "https://upload.wikimedia.org/wikipedia/en/2/2b/BBC_News_Arabic_logo.png",
+      "source": "official",
+      "streams": [
+        "https://vs-cmaf-pushb-ww.live.cf.md.bbci.co.uk/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/pc_hd_abr_v2.mpd"
+      ]
+    },
+    {
+      "id": "bbc-persian",
+      "number": 503,
+      "name": "BBC News Persian",
+      "category": "europe",
+      "country": "United Kingdom",
+      "language": "Persian",
+      "logo": "https://i.imgur.com/4uTMnPb.png",
+      "source": "official",
+      "streams": [
+        "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/mobile_wifi_main_hd_abr_v2.m3u8",
+        "https://vs-cmaf-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/pc_hd_abr_v2.mpd"
+      ]
+    },
+    {
+      "id": "current-time",
+      "number": 504,
+      "name": "Current Time",
+      "category": "europe",
+      "country": "Czech Republic",
+      "language": "Russian",
+      "logo": "https://i.imgur.com/hKo8ApU.png",
+      "source": "official",
+      "streams": [
+        "https://rferl-ingest.akamaized.net/hls/live/2121657/tvmc05/playlist_1080.m3u8",
+        "https://rferl-ingest.akamaized.net/hls/live/2121657-b/tvmc05/playlist_1080.m3u8",
+        "https://rferl-ingest.akamaized.net/hls/live/2121657/tvmc05/playlist_0720.m3u8"
+      ]
+    },
+    {
+      "id": "dw-arabic",
+      "number": 505,
+      "name": "DW Arabic",
+      "category": "europe",
+      "country": "Germany",
+      "language": "Arabic",
+      "logo": "https://i.imgur.com/8MRNFb9.png",
+      "source": "official",
+      "streams": [
+        "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8"
+      ]
+    },
+    {
+      "id": "dw-espanol",
+      "number": 506,
+      "name": "DW Español",
+      "category": "europe",
+      "country": "Germany",
+      "language": "Spanish",
+      "logo": "https://i.imgur.com/8MRNFb9.png",
+      "source": "official",
+      "streams": [
+        "https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/index.m3u8"
+      ]
+    },
+    {
+      "id": "dw-english",
+      "number": 507,
+      "name": "DW News",
+      "category": "europe",
+      "country": "Germany",
+      "language": "English",
+      "logo": "https://i.imgur.com/8MRNFb9.png",
+      "source": "official",
+      "streams": [
+        "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8",
+        "https://amg01644-amg01644c1-amgplt0343.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg01644-amg01644c1-amgplt0343/playlist.m3u8",
+        "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8"
+      ]
+    },
+    {
+      "id": "euronews-english",
+      "number": 508,
+      "name": "Euronews",
+      "category": "europe",
+      "country": "France",
+      "language": "English",
+      "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Euro_News.png",
+      "source": "official",
+      "streams": [
+        "https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8"
+      ]
+    },
+    {
+      "id": "euronews-de",
+      "number": 509,
+      "name": "Euronews Deutsch",
+      "category": "europe",
+      "country": "France",
+      "language": "German",
+      "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Euro_News.png",
+      "source": "official",
+      "streams": [
+        "https://cdn-euronews.akamaized.net/live/eds/euronews-de/25027/index.m3u8"
+      ]
+    },
+    {
+      "id": "euronews-es",
+      "number": 510,
+      "name": "Euronews Español",
+      "category": "europe",
+      "country": "France",
+      "language": "Spanish",
+      "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Euro_News.png",
+      "source": "official",
+      "streams": [
+        "https://cdn-euronews.akamaized.net/live/eds/euronews-es/25053/index.m3u8"
+      ]
+    },
+    {
+      "id": "euronews-fr",
+      "number": 511,
+      "name": "Euronews Français",
+      "category": "europe",
+      "country": "France",
+      "language": "French",
+      "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Euro_News.png",
+      "source": "official",
+      "streams": [
+        "https://cdn-euronews.akamaized.net/live/eds/euronews-fr/25026/index.m3u8"
+      ]
+    },
+    {
+      "id": "euronews-it",
+      "number": 512,
+      "name": "Euronews Italiano",
+      "category": "europe",
+      "country": "France",
+      "language": "Italian",
+      "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Euro_News.png",
+      "source": "official",
+      "streams": [
+        "https://cdn-euronews.akamaized.net/live/eds/euronews-it/25085/index.m3u8"
+      ]
+    },
+    {
+      "id": "euronews-pl",
+      "number": 513,
+      "name": "Euronews Polska",
+      "category": "europe",
+      "country": "France",
+      "language": "Polish",
+      "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Euro_News.png",
+      "source": "official",
+      "streams": [
+        "https://cdn-euronews.akamaized.net/live/eds/euronews-pl/26382/index.m3u8"
+      ]
+    },
+    {
+      "id": "euronews-pt",
+      "number": 514,
+      "name": "Euronews Português",
+      "category": "europe",
+      "country": "France",
+      "language": "Portuguese",
+      "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Euro_News.png",
+      "source": "official",
+      "streams": [
+        "https://cdn-euronews.akamaized.net/live/eds/euronews-pt/25040/index.m3u8"
+      ]
+    },
+    {
+      "id": "euronews-ru",
+      "number": 515,
+      "name": "Euronews Russian",
+      "category": "europe",
+      "country": "France",
+      "language": "Russian",
+      "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Euro_News.png",
+      "source": "official",
+      "streams": [
+        "https://cdn-euronews.akamaized.net/live/eds/euronews-ru/25071/index.m3u8"
+      ]
+    },
+    {
+      "id": "france24-english",
+      "number": 516,
+      "name": "France 24",
+      "category": "europe",
+      "country": "France",
+      "language": "English",
+      "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_FRANCE_24/images/LOGO_HD/image.png",
+      "source": "official",
+      "streams": [
+        "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8",
+        "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8"
+      ]
+    },
+    {
+      "id": "france24-arabic",
+      "number": 517,
+      "name": "France 24 Arabic",
+      "category": "europe",
+      "country": "France",
+      "language": "Arabic",
+      "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_FRANCE_24/images/LOGO_HD/image.png",
+      "source": "official",
+      "streams": [
+        "https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_5000.m3u8"
+      ]
+    },
+    {
+      "id": "france24-espanol",
+      "number": 518,
+      "name": "France 24 Español",
+      "category": "europe",
+      "country": "France",
+      "language": "Spanish",
+      "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_FRANCE_24/images/LOGO_HD/image.png",
+      "source": "official",
+      "streams": [
+        "https://live.france24.com/hls/live/2037220/F24_ES_HI_HLS/master_5000.m3u8"
+      ]
+    },
+    {
+      "id": "france24-francais",
+      "number": 519,
+      "name": "France 24 Français",
+      "category": "europe",
+      "country": "France",
+      "language": "French",
+      "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_FRANCE_24/images/LOGO_HD/image.png",
+      "source": "official",
+      "streams": [
+        "https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_5000.m3u8"
+      ]
+    },
+    {
+      "id": "iran-international",
+      "number": 520,
+      "name": "Iran International",
+      "category": "europe",
+      "country": "United Kingdom",
+      "language": "Persian",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Iran_International_logo_2021.svg/960px-Iran_International_logo_2021.svg.png",
+      "source": "official",
+      "streams": [
+        "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8"
+      ]
+    },
+    {
+      "id": "rt",
+      "number": 521,
+      "name": "RT",
+      "category": "europe",
+      "country": "Russia",
+      "language": "English",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Russia-today-logo.svg/960px-Russia-today-logo.svg.png",
+      "source": "official",
+      "streams": [
+        "https://rt-glb.rttv.com/live/rtnews/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "rt-arabic",
+      "number": 522,
+      "name": "RT Arabic",
+      "category": "europe",
+      "country": "Russia",
+      "language": "Arabic",
+      "logo": "https://i.imgur.com/G8vGrn1.png",
+      "source": "official",
+      "streams": [
+        "https://rt-arb.rttv.com/live/rtarab/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "rt-espanol",
+      "number": 523,
+      "name": "RT en Español",
+      "category": "europe",
+      "country": "Russia",
+      "language": "Spanish",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Russia-today-logo.svg/960px-Russia-today-logo.svg.png",
+      "source": "official",
+      "streams": [
+        "https://rt-esp.rttv.com/live/rtesp/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "rtve-24h",
+      "number": 524,
+      "name": "RTVE",
+      "category": "europe",
+      "country": "Spain",
+      "language": "Spanish",
+      "logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_RTVE.svg?width=640",
+      "source": "official",
+      "streams": [
+        "https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8"
+      ]
+    },
+    {
+      "id": "tagesschau24",
+      "number": 525,
+      "name": "tagesschau24",
+      "category": "europe",
+      "country": "Germany",
+      "language": "German",
+      "logo": "https://i.imgur.com/LH0Gctv.png",
+      "source": "official",
+      "streams": [
+        "https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8"
+      ]
+    },
+    {
+      "id": "tv5monde-info",
+      "number": 526,
+      "name": "TV5Monde Info",
+      "category": "europe",
+      "country": "France",
+      "language": "French",
+      "logo": "https://i.imgur.com/AJx5Fy2.png",
+      "source": "official",
+      "streams": [
+        "https://c9851ec-rbm-hilv-fsly.cdn.redbee.live/L4/b21193ce/2ee2c40a.isml/.m3u8",
+        "https://tvf-tvfm.otteravision.com/tvf/tvfm/tvfm_720.m3u8"
+      ]
+    },
+    {
+      "id": "tv-rain",
+      "number": 527,
+      "name": "TV Rain",
+      "category": "europe",
+      "country": "Netherlands",
+      "language": "Russian",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Tvrain.svg/960px-Tvrain.svg.png",
+      "source": "official",
+      "streams": [
+        "https://wl.tvrain.tv/transcode/ngrp:ses_all/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "al-arabiya",
+      "number": 601,
+      "name": "Al Arabiya",
+      "category": "middle-east",
+      "country": "Saudi Arabia",
+      "language": "Arabic",
+      "logo": "https://i.imgur.com/NXFkYFj.png",
+      "source": "official",
+      "streams": [
+        "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "al-araby",
+      "number": 602,
+      "name": "Al Araby",
+      "category": "middle-east",
+      "country": "Qatar",
+      "language": "Arabic",
+      "logo": "https://commons.wikimedia.org/wiki/Special:FilePath/ALARABY_ARABIC.png?width=640",
+      "source": "official",
+      "streams": [
+        "https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8",
+        "https://stream.ads.ottera.tv/playlist.m3u8?network_id=5616"
+      ]
+    },
+    {
+      "id": "al-hadath",
+      "number": 603,
+      "name": "Al Hadath",
+      "category": "middle-east",
+      "country": "Saudi Arabia",
+      "language": "Arabic",
+      "logo": "https://i.imgur.com/De4SEWE.png",
+      "source": "official",
+      "streams": [
+        "https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8",
+        "https://live.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "al-jazeera-arabic",
+      "number": 604,
+      "name": "Al Jazeera Arabic",
+      "category": "middle-east",
+      "country": "Qatar",
+      "language": "Arabic",
+      "logo": "https://i.imgur.com/7bRVpnu.png",
+      "source": "official",
+      "streams": [
+        "https://live-hls-web-aja-fa.getaj.net/AJA/master.m3u8"
+      ]
+    },
+    {
+      "id": "al-jazeera-english",
+      "number": 605,
+      "name": "Al Jazeera English",
+      "category": "middle-east",
+      "country": "Qatar",
+      "language": "English",
+      "logo": "https://i.imgur.com/7bRVpnu.png",
+      "source": "official",
+      "streams": [
+        "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
+        "https://live-hls-apps-aje-v3-fa.getaj.net/AJE/index.m3u8",
+        "https://live-hls-web-aje-fa.thehlive.com/AJE/index.m3u8",
+        "https://live-hls-web-aje-gcp.thehlive.com/AJE/index.m3u8"
+      ]
+    },
+    {
+      "id": "al-jazeera-mubasher",
+      "number": 606,
+      "name": "Al Jazeera Mubasher",
+      "category": "middle-east",
+      "country": "Qatar",
+      "language": "Arabic",
+      "logo": "https://i.imgur.com/DfJI4t5.png",
+      "source": "official",
+      "streams": [
+        "https://live-hls-web-ajm.getaj.net/AJM/index.m3u8"
+      ]
+    },
+    {
+      "id": "al-manar",
+      "number": 607,
+      "name": "Al-Manar",
+      "category": "middle-east",
+      "country": "Lebanon",
+      "language": "Arabic",
+      "logo": "https://i.imgur.com/sOQLV7L.png",
+      "source": "official",
+      "streams": [
+        "http://edge.fastpublish.me/live/index.m3u8"
+      ]
+    },
+    {
+      "id": "i24-news-ar",
+      "number": 608,
+      "name": "i24NEWS Arabic",
+      "category": "middle-east",
+      "country": "Israel",
+      "language": "Arabic",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/LOGO_i24NEWS.png/960px-LOGO_i24NEWS.png",
+      "source": "official",
+      "streams": [
+        "https://i24newsarabic-cdn.encoders.immergo.tv/master.m3u8",
+        "https://hlspackager.akamaized.net/live/DB/i24_ARABIC/HLS/i24_ARABIC.m3u8"
+      ]
+    },
+    {
+      "id": "i24-news",
+      "number": 609,
+      "name": "i24NEWS English",
+      "category": "middle-east",
+      "country": "Israel",
+      "language": "English",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/LOGO_i24NEWS.png/960px-LOGO_i24NEWS.png",
+      "source": "official",
+      "streams": [
+        "https://i24newsenglish-cdn.encoders.immergo.tv/master.m3u8",
+        "https://hlspackager.akamaized.net/live/DB/i24_ENGLISH/HLS/i24_ENGLISH.m3u8"
+      ]
+    },
+    {
+      "id": "i24-news-fr",
+      "number": 610,
+      "name": "i24NEWS Français",
+      "category": "middle-east",
+      "country": "Israel",
+      "language": "French",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/LOGO_i24NEWS.png/960px-LOGO_i24NEWS.png",
+      "source": "official",
+      "streams": [
+        "https://i24newsfrench-cdn.encoders.immergo.tv/master.m3u8"
+      ]
+    },
+    {
+      "id": "kan-11",
+      "number": 611,
+      "name": "Kan 11",
+      "category": "middle-east",
+      "country": "Israel",
+      "language": "Hebrew",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Kan11Logo.svg/960px-Kan11Logo.svg.png",
+      "source": "official",
+      "streams": [
+        "https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/kan11/live.livx/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "knesset-channel",
+      "number": 612,
+      "name": "Knesset Channel",
+      "category": "middle-east",
+      "country": "Israel",
+      "language": "Hebrew",
+      "logo": "https://i.imgur.com/QXB1jv8.png",
+      "source": "official",
+      "streams": [
+        "https://kneset.gostreaming.tv/p2-kneset/_definst_/myStream/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "palestine-tv",
+      "number": 613,
+      "name": "Palestine TV",
+      "category": "middle-east",
+      "country": "Palestine",
+      "language": "Arabic",
+      "logo": "https://www.shams-pal.org/eng/wp-content/uploads/2021/06/1_1532424687_5903.jpg",
+      "source": "official",
+      "streams": [
+        "https://pbc.furrera.ps/palestinehd/index.m3u8"
+      ]
+    },
+    {
+      "id": "press-tv",
+      "number": 614,
+      "name": "Press TV",
+      "category": "middle-east",
+      "country": "Iran",
+      "language": "English",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Press_TV_logo.svg/960px-Press_TV_logo.svg.png",
+      "source": "official",
+      "streams": [
+        "https://live.presstv.co.uk/hls/presstv.m3u8"
+      ]
+    },
+    {
+      "id": "press-tv-fr",
+      "number": 615,
+      "name": "Press TV Français",
+      "category": "middle-east",
+      "country": "Iran",
+      "language": "French",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Press_TV_logo.svg/960px-Press_TV_logo.svg.png",
+      "source": "official",
+      "streams": [
+        "https://live4.presstv.ir/live/smil:presstvfr.smil/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "sky-news-arabia",
+      "number": 616,
+      "name": "Sky News Arabia",
+      "category": "middle-east",
+      "country": "United Arab Emirates",
+      "language": "Arabic",
+      "logo": "https://i.imgur.com/SvjU4h6.png",
+      "source": "official",
+      "streams": [
+        "https://stream.skynewsarabia.com/hls/sna.m3u8",
+        "https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8"
+      ]
+    },
+    {
+      "id": "trt-arabi",
+      "number": 617,
+      "name": "TRT Arabi",
+      "category": "middle-east",
+      "country": "Türkiye",
+      "language": "Arabic",
+      "logo": "https://i.imgur.com/dEfI2M9.png",
+      "source": "official",
+      "streams": [
+        "https://tv-trtarabi.medya.trt.com.tr/master.m3u8"
+      ]
+    },
+    {
+      "id": "trt-haber",
+      "number": 618,
+      "name": "TRT Haber",
+      "category": "middle-east",
+      "country": "Türkiye",
+      "language": "Turkish",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/TRT_Haber_Eyl%C3%BCl_2020_Logo.svg/960px-TRT_Haber_Eyl%C3%BCl_2020_Logo.svg.png",
+      "source": "official",
+      "streams": [
+        "https://tv-trthaber.medya.trt.com.tr/master.m3u8"
+      ]
+    },
+    {
+      "id": "trt-world",
+      "number": 619,
+      "name": "TRT World",
+      "category": "middle-east",
+      "country": "Türkiye",
+      "language": "English",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/TRT_World.svg/960px-TRT_World.svg.png",
+      "source": "official",
+      "streams": [
+        "https://tv-trtworld.medya.trt.com.tr/master.m3u8"
+      ]
+    },
+    {
+      "id": "abc-news-live",
+      "number": 701,
+      "name": "ABC News Live",
+      "category": "us",
+      "country": "United States",
+      "language": "English",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png",
+      "source": "fast-partner",
+      "streams": [
+        "https://pb-0n3n2ej0w8pl9.akamaized.net/ABCNewsLive_Disney.m3u8"
+      ]
+    },
+    {
+      "id": "cbs-news-247",
+      "number": 702,
+      "name": "CBS News 24/7",
+      "category": "us",
+      "country": "United States",
+      "language": "English",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/CBS_News_247_logo.svg/960px-CBS_News_247_logo.svg.png",
+      "source": "official",
+      "streams": [
+        "https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8"
+      ]
+    },
+    {
+      "id": "nbc-news-now",
+      "number": 703,
+      "name": "NBC News NOW",
+      "category": "us",
+      "country": "United States",
+      "language": "English",
+      "logo": "https://i.imgur.com/JZt2qh5.png",
+      "source": "fast-partner",
+      "streams": [
+        "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003",
+        "https://plex-xumoent-nbcnn-x17gi.fast.nbcuni.com/live/master.m3u8"
+      ]
+    },
+    {
+      "id": "tv-marti",
+      "number": 704,
+      "name": "TV Martí",
+      "category": "us",
+      "country": "United States",
+      "language": "Spanish",
+      "logo": "https://i.imgur.com/J2ZMa4g.png",
+      "source": "official",
+      "streams": [
+        "https://ocb-ingest.akamaized.net/hls/live/2037032/tvmc01/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "voa-persian",
+      "number": 705,
+      "name": "VOA Persian",
+      "category": "us",
+      "country": "United States",
+      "language": "Persian",
+      "logo": "https://i.imgur.com/p8j19I6.png",
+      "source": "official",
+      "streams": [
+        "https://voa-ingest.akamaized.net/hls/live/2033876/tvmc07/playlist.m3u8"
+      ]
+    }
+  ]
+}

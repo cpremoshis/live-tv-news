@@ -1,0 +1,45 @@
+package com.livenews.tv.data
+
+import android.content.Context
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+
+private val Context.dataStore by preferencesDataStore(name = "user_prefs")
+
+/** Small persisted user state: last watched channel, favorites and last multi-view set. */
+class UserPrefs(context: Context) {
+    private val store = context.applicationContext.dataStore
+
+    val lastChannelId: Flow<String?> = store.data.map { it[LAST_CHANNEL] }
+    val favorites: Flow<Set<String>> = store.data.map { it[FAVORITES] ?: emptySet() }
+
+    /** Last multi-view selection, in tile order. */
+    val multiView: Flow<List<String>> = store.data.map { prefs ->
+        prefs[MULTI_VIEW]?.split(',')?.filter { it.isNotBlank() } ?: emptyList()
+    }
+
+    suspend fun setMultiView(ids: List<String>) {
+        store.edit { it[MULTI_VIEW] = ids.joinToString(",") }
+    }
+
+    suspend fun setLastChannel(id: String) {
+        store.edit { it[LAST_CHANNEL] = id }
+    }
+
+    suspend fun toggleFavorite(id: String) {
+        store.edit { prefs ->
+            val current = prefs[FAVORITES] ?: emptySet()
+            prefs[FAVORITES] = if (id in current) current - id else current + id
+        }
+    }
+
+    private companion object {
+        val LAST_CHANNEL = stringPreferencesKey("last_channel")
+        val FAVORITES = stringSetPreferencesKey("favorites")
+        val MULTI_VIEW = stringPreferencesKey("multi_view")
+    }
+}

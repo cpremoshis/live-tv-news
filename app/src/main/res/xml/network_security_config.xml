@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cleartext is allowed because a few lineup streams have no usable HTTPS (Al-Manar's server only
+  offers ciphers Android lacks; the CCTV restreams are plain HTTP on a bare IP, and per-domain
+  exceptions don't match IP addresses). The app only requests URLs from its own channel list.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
