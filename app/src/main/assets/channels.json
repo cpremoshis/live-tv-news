@@ -25,10 +25,6 @@
     {
       "id": "middle-east",
       "name": "Middle East"
-    },
-    {
-      "id": "us",
-      "name": "US"
     }
   ],
   "channels": [
@@ -111,8 +107,48 @@
       ]
     },
     {
-      "id": "global-news",
+      "id": "abc-news-live",
       "number": 201,
+      "name": "ABC News Live",
+      "category": "americas",
+      "country": "United States",
+      "language": "English",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png",
+      "source": "fast-partner",
+      "streams": [
+        "https://pb-0n3n2ej0w8pl9.akamaized.net/ABCNewsLive_Disney.m3u8"
+      ]
+    },
+    {
+      "id": "cbc-news",
+      "number": 202,
+      "name": "CBC News",
+      "category": "americas",
+      "country": "Canada",
+      "language": "English",
+      "logo": "https://i.imgur.com/SjTdhvJ.png",
+      "source": "fast-partner",
+      "streams": [
+        "https://aka-live1050.delivery.roku.com/0c24a9ef-e9c3-485c-bf68-3f1ae5ef3e85/t2-origin/out/v1/live.m3u8",
+        "https://amg00788-cbc-amg00788c4-xumo-us-3045.playouts.now.amagi.tv/master.m3u8"
+      ]
+    },
+    {
+      "id": "cbs-news-247",
+      "number": 203,
+      "name": "CBS News 24/7",
+      "category": "americas",
+      "country": "United States",
+      "language": "English",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/CBS_News_247_logo.svg/960px-CBS_News_247_logo.svg.png",
+      "source": "official",
+      "streams": [
+        "https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8"
+      ]
+    },
+    {
+      "id": "global-news",
+      "number": 204,
       "name": "Global News",
       "category": "americas",
       "country": "Canada",
@@ -124,8 +160,22 @@
       ]
     },
     {
+      "id": "nbc-news-now",
+      "number": 205,
+      "name": "NBC News NOW",
+      "category": "americas",
+      "country": "United States",
+      "language": "English",
+      "logo": "https://i.imgur.com/JZt2qh5.png",
+      "source": "fast-partner",
+      "streams": [
+        "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003",
+        "https://plex-xumoent-nbcnn-x17gi.fast.nbcuni.com/live/master.m3u8"
+      ]
+    },
+    {
       "id": "telesur-es",
-      "number": 202,
+      "number": 206,
       "name": "teleSUR",
       "category": "americas",
       "country": "Venezuela",
@@ -138,7 +188,7 @@
     },
     {
       "id": "telesur-en",
-      "number": 203,
+      "number": 207,
       "name": "teleSUR English",
       "category": "americas",
       "country": "Venezuela",
@@ -147,6 +197,32 @@
       "source": "official",
       "streams": [
         "https://mblenmain01.telesur.ultrabase.net/mblivev3/480p/chunklist_w1521468058.m3u8"
+      ]
+    },
+    {
+      "id": "tv-marti",
+      "number": 208,
+      "name": "TV Martí",
+      "category": "americas",
+      "country": "United States",
+      "language": "Spanish",
+      "logo": "https://i.imgur.com/J2ZMa4g.png",
+      "source": "official",
+      "streams": [
+        "https://ocb-ingest.akamaized.net/hls/live/2037032/tvmc01/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "voa-persian",
+      "number": 209,
+      "name": "VOA Persian",
+      "category": "americas",
+      "country": "United States",
+      "language": "Persian",
+      "logo": "https://i.imgur.com/p8j19I6.png",
+      "source": "official",
+      "streams": [
+        "https://voa-ingest.akamaized.net/hls/live/2033876/tvmc07/playlist.m3u8"
       ]
     },
     {
@@ -420,6 +496,34 @@
       "source": "official",
       "streams": [
         "https://www.bloomberg.com/media-manifest/streams/us.m3u8"
+      ]
+    },
+    {
+      "id": "schwab-network",
+      "number": 403,
+      "name": "Schwab Network",
+      "category": "business",
+      "country": "United States",
+      "language": "English",
+      "logo": "https://i.imgur.com/zmQnKV6.png",
+      "source": "official",
+      "streams": [
+        "https://content.uplynk.com/channel/f9aafa1f132e40af9b9e7238bc18d128.m3u8"
+      ]
+    },
+    {
+      "id": "yahoo-finance",
+      "number": 404,
+      "name": "Yahoo Finance",
+      "category": "business",
+      "country": "United States",
+      "language": "English",
+      "logo": "https://i.imgur.com/43oHsHL.png",
+      "source": "fast-partner",
+      "streams": [
+        "https://yahoo-samsung.amagi.tv/playlist.m3u8",
+        "https://yahoo-roku-us.amagi.tv/playlist.m3u8",
+        "https://yahoo-plex.amagi.tv/playlist.m3u8"
       ]
     },
     {
@@ -1035,72 +1139,6 @@
       "source": "official",
       "streams": [
         "https://tv-trtworld.medya.trt.com.tr/master.m3u8"
-      ]
-    },
-    {
-      "id": "abc-news-live",
-      "number": 701,
-      "name": "ABC News Live",
-      "category": "us",
-      "country": "United States",
-      "language": "English",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png",
-      "source": "fast-partner",
-      "streams": [
-        "https://pb-0n3n2ej0w8pl9.akamaized.net/ABCNewsLive_Disney.m3u8"
-      ]
-    },
-    {
-      "id": "cbs-news-247",
-      "number": 702,
-      "name": "CBS News 24/7",
-      "category": "us",
-      "country": "United States",
-      "language": "English",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/CBS_News_247_logo.svg/960px-CBS_News_247_logo.svg.png",
-      "source": "official",
-      "streams": [
-        "https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8"
-      ]
-    },
-    {
-      "id": "nbc-news-now",
-      "number": 703,
-      "name": "NBC News NOW",
-      "category": "us",
-      "country": "United States",
-      "language": "English",
-      "logo": "https://i.imgur.com/JZt2qh5.png",
-      "source": "fast-partner",
-      "streams": [
-        "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003",
-        "https://plex-xumoent-nbcnn-x17gi.fast.nbcuni.com/live/master.m3u8"
-      ]
-    },
-    {
-      "id": "tv-marti",
-      "number": 704,
-      "name": "TV Martí",
-      "category": "us",
-      "country": "United States",
-      "language": "Spanish",
-      "logo": "https://i.imgur.com/J2ZMa4g.png",
-      "source": "official",
-      "streams": [
-        "https://ocb-ingest.akamaized.net/hls/live/2037032/tvmc01/playlist.m3u8"
-      ]
-    },
-    {
-      "id": "voa-persian",
-      "number": 705,
-      "name": "VOA Persian",
-      "category": "us",
-      "country": "United States",
-      "language": "Persian",
-      "logo": "https://i.imgur.com/p8j19I6.png",
-      "source": "official",
-      "streams": [
-        "https://voa-ingest.akamaized.net/hls/live/2033876/tvmc07/playlist.m3u8"
       ]
     }
   ]
