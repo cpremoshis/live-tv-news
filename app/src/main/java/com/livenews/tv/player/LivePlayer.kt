@@ -22,6 +22,7 @@ import androidx.media3.exoplayer.mediacodec.MediaCodecUtil
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import com.livenews.tv.BuildConfig
 import com.livenews.tv.data.Channel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -94,6 +95,7 @@ class LivePlayer(
     private var streamIndex = 0
     private var failedRounds = 0
     private var retryJob: Job? = null
+    private var resolveJob: Job? = null
     private var stopped = false
 
     private val listener = object : Player.Listener {
@@ -167,7 +169,8 @@ class LivePlayer(
 
     /** Tune to [ch]. No-op if it is already loaded, unless [force] is set. */
     fun play(ch: Channel, force: Boolean = false) {
-        if (!force && ch.id == channel?.id && player.playbackState != Player.STATE_IDLE) return
+        if (!force && ch.id == channel?.id &&
+            (player.playbackState != Player.STATE_IDLE || resolveJob?.isActive == true)) return
         channel = ch
         streamIndex = 0
         failedRounds = 0
@@ -178,6 +181,7 @@ class LivePlayer(
     fun stop() {
         stopped = true
         retryJob?.cancel()
+        resolveJob?.cancel()
         player.stop()
         _status.value = PlaybackStatus.Idle
     }
@@ -218,6 +222,7 @@ class LivePlayer(
 
     fun release() {
         retryJob?.cancel()
+        resolveJob?.cancel()
         statsJob?.cancel()
         player.removeListener(listener)
         player.release()
@@ -225,13 +230,37 @@ class LivePlayer(
 
     private fun startCurrent() {
         retryJob?.cancel()
+        resolveJob?.cancel()
         val ch = channel ?: return
         _status.value = PlaybackStatus.Loading
-        Log.i(TAG, "Loading ${ch.id} stream #$streamIndex: ${ch.streams[streamIndex]}")
+        val stream = ch.streams[streamIndex]
+        Log.i(TAG, "Loading ${ch.id} stream #$streamIndex: $stream")
+        if (!StreamResolver.needsResolving(stream)) {
+            load(ch, stream)
+            return
+        }
+        // Stop the previous channel while the signed link is fetched.
+        player.stop()
+        val index = streamIndex
+        resolveJob = scope.launch {
+            val url = try {
+                StreamResolver.resolve(stream)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Could not resolve ${ch.id} stream #$index", e)
+                null
+            }
+            if (channel?.id != ch.id || streamIndex != index || stopped) return@launch
+            if (url == null) onStreamFailed() else load(ch, url)
+        }
+    }
+
+    private fun load(ch: Channel, url: String) {
         player.setMediaItem(
             MediaItem.Builder()
-                .setUri(ch.streams[streamIndex])
-                .setMimeType(mimeTypeFor(ch.streams[streamIndex]))
+                .setUri(url)
+                .setMimeType(mimeTypeFor(url))
                 .setMediaId(ch.id)
                 .build()
         )

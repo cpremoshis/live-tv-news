@@ -120,8 +120,22 @@
       ]
     },
     {
-      "id": "cbc-news",
+      "id": "canal-26",
       "number": 202,
+      "name": "Canal 26",
+      "category": "americas",
+      "country": "Argentina",
+      "language": "Spanish",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Canal_26_logo_%282022%29.svg/500px-Canal_26_logo_%282022%29.svg.png",
+      "source": "official",
+      "streams": [
+        "https://stream-gtlc.telecentro.net.ar/hls/canal26hls/main.m3u8",
+        "https://stream-gtlc.telecentro.net.ar/hls/canal26hls/0/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "cbc-news",
+      "number": 203,
       "name": "CBC News",
       "category": "americas",
       "country": "Canada",
@@ -135,7 +149,7 @@
     },
     {
       "id": "cbs-news-247",
-      "number": 203,
+      "number": 204,
       "name": "CBS News 24/7",
       "category": "americas",
       "country": "United States",
@@ -148,7 +162,7 @@
     },
     {
       "id": "global-news",
-      "number": 204,
+      "number": 205,
       "name": "Global News",
       "category": "americas",
       "country": "Canada",
@@ -160,8 +174,22 @@
       ]
     },
     {
+      "id": "latina-noticias",
+      "number": 206,
+      "name": "Latina Noticias",
+      "category": "americas",
+      "country": "Peru",
+      "language": "Spanish",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/6/61/LatinaPE2024.svg",
+      "source": "official",
+      "streams": [
+        "https://dai.google.com/linear/hls/event/oYQGDqEGTmGdHE_fz9oLlg/master.m3u8",
+        "https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/latinanoticias/latinanoticias.smil/playlist.m3u8"
+      ]
+    },
+    {
       "id": "nbc-news-now",
-      "number": 205,
+      "number": 207,
       "name": "NBC News NOW",
       "category": "americas",
       "country": "United States",
@@ -174,8 +202,60 @@
       ]
     },
     {
+      "id": "ntn24",
+      "number": 208,
+      "name": "NTN24",
+      "category": "americas",
+      "country": "Colombia",
+      "language": "Spanish",
+      "logo": "https://i.imgur.com/UoKmSAP.png",
+      "source": "unverified",
+      "streams": [
+        "https://stream1.bitred.cl/ntn24/index.m3u8"
+      ]
+    },
+    {
+      "id": "red-plus",
+      "number": 209,
+      "name": "Red+",
+      "category": "americas",
+      "country": "Colombia",
+      "language": "Spanish",
+      "logo": "https://i.imgur.com/kuqkTMC.png",
+      "source": "official",
+      "streams": [
+        "https://inforedvos.lcdn.claro.net.co/Content/HLS_HLS_DIR/Live/channel(REDMASHDWEB)/master.m3u8"
+      ]
+    },
+    {
+      "id": "rpp-tv",
+      "number": 210,
+      "name": "RPP TV",
+      "category": "americas",
+      "country": "Peru",
+      "language": "Spanish",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/3/36/RPP_logo.png",
+      "source": "official",
+      "streams": [
+        "https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/rpptv/rpptv.smil/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "t13",
+      "number": 211,
+      "name": "T13",
+      "category": "americas",
+      "country": "Chile",
+      "language": "Spanish",
+      "logo": "https://i.imgur.com/2Vlkl2x.png",
+      "source": "official",
+      "streams": [
+        "https://redirector.dps.live/hls/t13/playlist.m3u8"
+      ]
+    },
+    {
       "id": "telesur-es",
-      "number": 206,
+      "number": 212,
       "name": "teleSUR",
       "category": "americas",
       "country": "Venezuela",
@@ -188,7 +268,7 @@
     },
     {
       "id": "telesur-en",
-      "number": 207,
+      "number": 213,
       "name": "teleSUR English",
       "category": "americas",
       "country": "Venezuela",
@@ -201,7 +281,7 @@
     },
     {
       "id": "tv-marti",
-      "number": 208,
+      "number": 214,
       "name": "TV Martí",
       "category": "americas",
       "country": "United States",
@@ -214,7 +294,7 @@
     },
     {
       "id": "voa-persian",
-      "number": 209,
+      "number": 215,
       "name": "VOA Persian",
       "category": "americas",
       "country": "United States",
@@ -297,21 +377,8 @@
       ]
     },
     {
-      "id": "cgtn-arabic",
-      "number": 306,
-      "name": "CGTN Arabic",
-      "category": "asia",
-      "country": "China",
-      "language": "Arabic",
-      "logo": "https://i.imgur.com/AkFFrS7.png",
-      "source": "official",
-      "streams": [
-        "https://arabic-liveali.cgtn.com/hls/LSveq57bErWLinBnxosqjisZ220802LSTefTAS9zc9mpU08y3np9TH220802cd/playlist.m3u8"
-      ]
-    },
-    {
       "id": "cgtn-documentary",
-      "number": 307,
+      "number": 306,
       "name": "CGTN Documentary",
       "category": "asia",
       "country": "China",
@@ -325,49 +392,8 @@
       ]
     },
     {
-      "id": "cgtn-es",
-      "number": 308,
-      "name": "CGTN Español",
-      "category": "asia",
-      "country": "China",
-      "language": "Spanish",
-      "logo": "https://i.imgur.com/Poz3xfi.png",
-      "source": "official",
-      "streams": [
-        "https://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd/playlist.m3u8",
-        "https://amg01314-cgtn-amg01314c3-rakuten-uk-1318.playouts.now.amagi.tv/cgtn-es-rakuten/playlist.m3u8"
-      ]
-    },
-    {
-      "id": "cgtn-fr",
-      "number": 309,
-      "name": "CGTN Français",
-      "category": "asia",
-      "country": "China",
-      "language": "French",
-      "logo": "https://i.imgur.com/BwhledK.png",
-      "source": "official",
-      "streams": [
-        "https://francais-liveali.cgtn.com/hls/LSvev95OuFZtKLc6CeKEFYXj220802LSTeV6PO0Ut9r71Uq3k5goCA220802cd/playlist.m3u8",
-        "https://amg01314-cgtn-amg01314c2-rakuten-us-1319.playouts.now.amagi.tv/cgtn-fr-rakuten/playlist.m3u8"
-      ]
-    },
-    {
-      "id": "cgtn-ru",
-      "number": 310,
-      "name": "CGTN Russian",
-      "category": "asia",
-      "country": "China",
-      "language": "Russian",
-      "logo": "https://i.imgur.com/nDWkCmL.png",
-      "source": "official",
-      "streams": [
-        "https://russian-liveali.cgtn.com/hls/LSvexABhNipibK5KRuUkvHZ7220802LSTeze9o8tdFXMHsb1VosgoT220802cd/playlist.m3u8"
-      ]
-    },
-    {
       "id": "cna",
-      "number": 311,
+      "number": 307,
       "name": "CNA",
       "category": "asia",
       "country": "Singapore",
@@ -380,7 +406,7 @@
     },
     {
       "id": "dd-india",
-      "number": 312,
+      "number": 308,
       "name": "DD India",
       "category": "asia",
       "country": "India",
@@ -393,7 +419,7 @@
     },
     {
       "id": "dd-news",
-      "number": 313,
+      "number": 309,
       "name": "DD News",
       "category": "asia",
       "country": "India",
@@ -406,7 +432,7 @@
     },
     {
       "id": "india-today",
-      "number": 314,
+      "number": 310,
       "name": "India Today",
       "category": "asia",
       "country": "India",
@@ -419,7 +445,7 @@
     },
     {
       "id": "ndtv-24x7",
-      "number": 315,
+      "number": 311,
       "name": "NDTV 24x7",
       "category": "asia",
       "country": "India",
@@ -432,7 +458,7 @@
     },
     {
       "id": "nhk-world",
-      "number": 316,
+      "number": 312,
       "name": "NHK World-Japan",
       "category": "asia",
       "country": "Japan",
@@ -447,7 +473,7 @@
     },
     {
       "id": "nhk-world-premium",
-      "number": 317,
+      "number": 313,
       "name": "NHK World Premium",
       "category": "asia",
       "country": "Japan",
@@ -460,7 +486,7 @@
     },
     {
       "id": "wion",
-      "number": 318,
+      "number": 314,
       "name": "WION",
       "category": "asia",
       "country": "India",
@@ -821,8 +847,22 @@
       ]
     },
     {
-      "id": "rt-espanol",
+      "id": "rt-documentary",
       "number": 523,
+      "name": "RT Documentary",
+      "category": "europe",
+      "country": "Russia",
+      "language": "English",
+      "logo": "https://i.imgur.com/aeu5zIC.png",
+      "source": "official",
+      "streams": [
+        "https://rt-rtd.rttv.com/live/rtdoc/playlist.m3u8",
+        "https://rt-rtd.rttv.com/dvr/rtdoc/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "rt-espanol",
+      "number": 524,
       "name": "RT en Español",
       "category": "europe",
       "country": "Russia",
@@ -835,7 +875,7 @@
     },
     {
       "id": "rtve-24h",
-      "number": 524,
+      "number": 525,
       "name": "RTVE",
       "category": "europe",
       "country": "Spain",
@@ -848,7 +888,7 @@
     },
     {
       "id": "tagesschau24",
-      "number": 525,
+      "number": 526,
       "name": "tagesschau24",
       "category": "europe",
       "country": "Germany",
@@ -861,7 +901,7 @@
     },
     {
       "id": "tv5monde-info",
-      "number": 526,
+      "number": 527,
       "name": "TV5Monde Info",
       "category": "europe",
       "country": "France",
@@ -874,8 +914,21 @@
       ]
     },
     {
+      "id": "tvp-world",
+      "number": 528,
+      "name": "TVP World",
+      "category": "europe",
+      "country": "Poland",
+      "language": "English",
+      "logo": "https://i.imgur.com/lB4MgRI.png",
+      "source": "official",
+      "streams": [
+        "tvp:51656539"
+      ]
+    },
+    {
       "id": "tv-rain",
-      "number": 527,
+      "number": 529,
       "name": "TV Rain",
       "category": "europe",
       "country": "Netherlands",
