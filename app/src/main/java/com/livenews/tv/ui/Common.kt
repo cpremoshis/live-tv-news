@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -122,19 +123,24 @@ fun LiveBadge(modifier: Modifier = Modifier) {
     }
 }
 
+/**
+ * Loading spinner. The arc is drawn once and its layer is rotated, so each animation frame only
+ * updates a layer property: nothing is recomposed or redrawn (without its own layer, every frame
+ * re-recorded the whole screen, which was costly on TV hardware while a stream was loading).
+ */
 @Composable
 fun Spinner(modifier: Modifier = Modifier, size: Dp = 40.dp, color: Color = Palette.Highlight) {
     val transition = rememberInfiniteTransition(label = "spinner")
-    val angle by transition.animateFloat(
+    val angle = transition.animateFloat(
         initialValue = 0f,
         targetValue = 360f,
         animationSpec = infiniteRepeatable(tween(900, easing = LinearEasing)),
         label = "angle",
     )
-    Canvas(modifier.size(size)) {
+    Canvas(modifier.size(size).graphicsLayer { rotationZ = angle.value }) {
         drawArc(
             color = color,
-            startAngle = angle,
+            startAngle = 0f,
             sweepAngle = 270f,
             useCenter = false,
             style = Stroke(width = size.toPx() / 10f, cap = StrokeCap.Round),

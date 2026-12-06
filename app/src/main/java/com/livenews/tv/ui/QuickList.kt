@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -18,8 +19,11 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,37 +45,57 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import kotlinx.coroutines.launch
 
-/** Compact channel list that slides in from the left while watching (LEFT key). */
+/**
+ * Compact channel list that slides in from the left while watching (LEFT key): Favorites first
+ * (when there are any), then each region. Holding OK adds or removes a favorite.
+ */
 @Composable
 fun QuickList(
     state: UiState,
     onSelect: (com.livenews.tv.data.Channel) -> Unit,
+    onToggleFavorite: (com.livenews.tv.data.Channel) -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val channels = state.channels
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
-    val requesters = remember(channels) { channels.map { FocusRequester() } }
-    val currentIndex = channels.indexOfFirst { it.id == state.current?.id }.coerceAtLeast(0)
+    // One requester per row key, kept across favorites changes so focus isn't disturbed.
+    val requesters = remember { mutableMapOf<String, FocusRequester>() }
+    var focusedKey by remember { mutableStateOf<String?>(null) }
+    var focusedId by remember { mutableStateOf<String?>(null) }
 
-    // Region headers before each block, in lineup order (Favorites is a guide-only section).
-    val items = remember(state.sections, channels) {
-        val indexOf = channels.withIndex().associate { (i, ch) -> ch.id to i }
+    // A header before each block, in guide order (Favorites first, then the regions).
+    val items = remember(state.sections) {
         buildList {
-            state.sections.filter { it.id != TvViewModel.FAVORITES_ID }.forEach { section ->
+            state.sections.forEach { section ->
                 add(QuickItem.Header(section.id, section.title))
-                section.channels.forEach { ch -> indexOf[ch.id]?.let { add(QuickItem.Row(ch, it)) } }
+                section.channels.forEach { ch -> add(QuickItem.Row(ch, section.id)) }
             }
         }
     }
 
-    LaunchedEffect(channels) {
-        if (channels.isEmpty()) return@LaunchedEffect
-        val row = items.indexOfFirst { it is QuickItem.Row && it.index == currentIndex }.coerceAtLeast(0)
-        listState.scrollToItem((row - 3).coerceAtLeast(0))
+    suspend fun focusItem(index: Int, scrollOffset: Int) {
+        if (index !in items.indices) return
+        if (listState.layoutInfo.visibleItemsInfo.none { it.index == index }) {
+            listState.scrollToItem((index - scrollOffset).coerceAtLeast(0))
+        }
         withFrameNanos { }
-        runCatching { requesters[currentIndex].requestFocus() }
+        runCatching { requesters[items[index].key]?.requestFocus() }
+    }
+
+    // On opening: focus the playing channel in its region (not its Favorites copy). After a
+    // favorites change the focused row normally keeps focus; when a row leaves Favorites, focus
+    // passes to the row that takes its place. If focus was lost anyway, recover to the same
+    // channel in its region.
+    LaunchedEffect(items) {
+        if (items.isEmpty()) return@LaunchedEffect
+        val key = focusedKey
+        if (key != null && items.any { it.key == key }) return@LaunchedEffect
+        val id = focusedId ?: state.current?.id
+        val target = items.indexOfFirst {
+            it is QuickItem.Row && it.channel.id == id && it.sectionId != TvViewModel.FAVORITES_ID
+        }.takeIf { it >= 0 } ?: items.indexOfFirst { it is QuickItem.Row }
+        focusItem(target, scrollOffset = 3)
     }
 
     Box(
@@ -87,7 +111,14 @@ fun QuickList(
     ) {
         Column(Modifier.padding(start = SafeH, top = SafeV, bottom = SafeV, end = 40.dp)) {
             Text("Channels", color = Palette.Text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
-            Spacer(Modifier.height(12.dp))
+            KeyHint(
+                setOf(DPad.Center),
+                if (focusedId in state.favorites) "Remove favorite" else "Add favorite",
+                prefix = "Hold",
+                color = Palette.TextDim,
+                modifier = Modifier.padding(top = 2.dp),
+            )
+            Spacer(Modifier.height(10.dp))
             LazyColumn(state = listState, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 itemsIndexed(items, key = { _, item -> item.key }) { position, item ->
                     if (item is QuickItem.Header) {
@@ -103,16 +134,22 @@ fun QuickList(
                     }
                     val ch = (item as QuickItem.Row).channel
                     val isCurrent = ch.id == state.current?.id
+                    val isFavorite = ch.id in state.favorites
                     // Focus only scrolls the row itself into view; when moving up onto the first
                     // row of a block, also reveal its header.
                     val headerAbove = position > 0 && items[position - 1] is QuickItem.Header
                     Surface(
                         onClick = { onSelect(ch) },
+                        onLongClick = { onToggleFavorite(ch) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(48.dp)
-                            .focusRequester(requesters[item.index])
+                            .focusRequester(requesters.getOrPut(item.key) { FocusRequester() })
                             .onFocusChanged { f ->
+                                if (f.isFocused) {
+                                    focusedKey = item.key
+                                    focusedId = ch.id
+                                }
                                 if (f.isFocused && headerAbove &&
                                     listState.layoutInfo.visibleItemsInfo.none { it.index == position - 1 && it.offset >= 0 }
                                 ) {
@@ -133,12 +170,23 @@ fun QuickList(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text("${ch.number}", fontSize = 14.sp, modifier = Modifier.width(40.dp))
-                            ChannelLogo(
-                                model = state.logos[ch.id],
-                                name = ch.name,
-                                modifier = Modifier.size(width = 56.dp, height = 32.dp),
-                                padding = 4.dp,
-                            )
+                            // Logo tile with the favorite star in its corner, as in the guide.
+                            Box(Modifier.size(width = 56.dp, height = 32.dp)) {
+                                ChannelLogo(
+                                    model = state.logos[ch.id],
+                                    name = ch.name,
+                                    modifier = Modifier.fillMaxSize(),
+                                    padding = 4.dp,
+                                )
+                                if (isFavorite) {
+                                    Text(
+                                        "★",
+                                        color = Color(0xFFE0A800),
+                                        fontSize = 10.sp,
+                                        modifier = Modifier.align(Alignment.TopEnd).padding(end = 3.dp),
+                                    )
+                                }
+                            }
                             Spacer(Modifier.width(12.dp))
                             Text(
                                 ch.name,
@@ -163,7 +211,7 @@ private sealed interface QuickItem {
         override val key get() = "h:$id"
     }
 
-    data class Row(val channel: com.livenews.tv.data.Channel, val index: Int) : QuickItem {
-        override val key get() = "r:${channel.id}"
+    data class Row(val channel: com.livenews.tv.data.Channel, val sectionId: String) : QuickItem {
+        override val key get() = "r:$sectionId:${channel.id}"
     }
 }

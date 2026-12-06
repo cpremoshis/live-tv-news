@@ -21,6 +21,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -35,6 +36,7 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -92,9 +94,11 @@ fun GuideScreen(
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
 
+    // Focus state is only read by the details panel and the tabs (each its own recompose scope),
+    // so moving the highlight doesn't recompose the whole screen.
     var focusedKey by remember { mutableStateOf<String?>(null) }
-    var focusedChannel by remember { mutableStateOf(state.current) }
-    var focusedSection by remember { mutableStateOf<String?>(null) }
+    val focusedChannel = remember { mutableStateOf(state.current) }
+    val focusedSection = remember { mutableStateOf<String?>(null) }
 
     suspend fun focusItem(index: Int) {
         if (index !in items.indices) return
@@ -108,7 +112,7 @@ fun GuideScreen(
     LaunchedEffect(items) {
         val byKey = items.indexOfFirst { it.key == focusedKey }
         val target = if (byKey >= 0) byKey else {
-            val id = focusedChannel?.id ?: state.current?.id
+            val id = focusedChannel.value?.id ?: state.current?.id
             items.indexOfFirst {
                 it is GuideItem.ChannelRow && it.channel.id == id && it.section.id != TvViewModel.FAVORITES_ID
             }.takeIf { it >= 0 } ?: items.indexOfFirst { it is GuideItem.ChannelRow }
@@ -127,57 +131,14 @@ fun GuideScreen(
                 .padding(start = SafeH, end = SafeH, top = SafeV)
                 .height(videoSize.second)
         ) {
-            focusedChannel?.let { ch ->
-                DetailsPanel(
-                    channel = ch,
-                    logo = state.logos[ch.id],
-                    location = state.location(ch),
-                    isFavorite = ch.id in state.favorites,
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                )
-            } ?: Spacer(Modifier.weight(1f))
+            FocusedDetails(focusedChannel, state, Modifier.weight(1f).fillMaxHeight())
             Spacer(Modifier.width(videoSize.first + 24.dp))
         }
 
         // ---- Category tabs ----
-        // Entering the tab row (UP from the grid) lands on the tab of the section being browsed,
-        // not whichever tab happens to be geometrically closest.
-        val tabRequesters = remember(state.sections) { state.sections.map { FocusRequester() } }
-        val selectedTab = state.sections.indexOfFirst { it.id == focusedSection }.coerceAtLeast(0)
-        Row(
-            Modifier
-                .padding(start = SafeH, end = SafeH, top = 14.dp, bottom = 6.dp)
-                .focusProperties { onEnter = { tabRequesters.getOrNull(selectedTab)?.requestFocus() } }
-                .focusGroup(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            state.sections.forEachIndexed { index, section ->
-                val selected = section.id == focusedSection
-                Surface(
-                    modifier = Modifier.focusRequester(tabRequesters[index]),
-                    onClick = {
-                        val idx = items.indexOfFirst {
-                            it is GuideItem.ChannelRow && it.section.id == section.id
-                        }
-                        scope.launch { focusItem(idx) }
-                    },
-                    shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(50)),
-                    colors = ClickableSurfaceDefaults.colors(
-                        containerColor = if (selected) Palette.Block else Color.Transparent,
-                        contentColor = if (selected) Palette.Text else Palette.TextDim,
-                        focusedContainerColor = Palette.Highlight,
-                        focusedContentColor = Palette.OnHighlight,
-                    ),
-                    scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
-                ) {
-                    Text(
-                        section.title,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Medium,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 5.dp),
-                    )
-                }
-            }
+        SectionTabs(state.sections, focusedSection) { section ->
+            val idx = items.indexOfFirst { it is GuideItem.ChannelRow && it.section.id == section.id }
+            scope.launch { focusItem(idx) }
         }
 
         // ---- Time header ----
@@ -240,7 +201,7 @@ fun GuideScreen(
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 1.5.sp,
-                            modifier = Modifier.padding(top = 8.dp, bottom = 2.dp),
+                            modifier = Modifier.graphicsLayer().padding(top = 8.dp, bottom = 2.dp),
                         )
                         is GuideItem.ChannelRow -> GuideRow(
                             channel = item.channel,
@@ -251,9 +212,9 @@ fun GuideScreen(
                             focusRequester = requesters.getValue(item.key),
                             onFocused = {
                                 focusedKey = item.key
-                                focusedSection = item.section.id
-                                if (focusedChannel?.id != item.channel.id) {
-                                    focusedChannel = item.channel
+                                focusedSection.value = item.section.id
+                                if (focusedChannel.value?.id != item.channel.id) {
+                                    focusedChannel.value = item.channel
                                 }
                                 onFocusChannel(item.channel)
                             },
@@ -262,6 +223,67 @@ fun GuideScreen(
                         )
                     }
                 }
+            }
+        }
+    }
+}
+
+/** Details of the highlighted channel; the only part of the top area that follows focus. */
+@Composable
+private fun FocusedDetails(focused: State<Channel?>, state: UiState, modifier: Modifier) {
+    val ch = focused.value
+    if (ch == null) {
+        Spacer(modifier)
+        return
+    }
+    DetailsPanel(
+        channel = ch,
+        logo = state.logos[ch.id],
+        location = state.location(ch),
+        isFavorite = ch.id in state.favorites,
+        modifier = modifier,
+    )
+}
+
+/**
+ * Category tabs. Entering the row (UP from the grid) lands on the tab of the section being
+ * browsed, not whichever tab happens to be geometrically closest.
+ */
+@Composable
+private fun SectionTabs(
+    sections: List<GuideSection>,
+    focusedSection: State<String?>,
+    onPick: (GuideSection) -> Unit,
+) {
+    val tabRequesters = remember(sections) { sections.map { FocusRequester() } }
+    val selectedTab = sections.indexOfFirst { it.id == focusedSection.value }.coerceAtLeast(0)
+    Row(
+        Modifier
+            .padding(start = SafeH, end = SafeH, top = 14.dp, bottom = 6.dp)
+            .focusProperties { onEnter = { tabRequesters.getOrNull(selectedTab)?.requestFocus() } }
+            .focusGroup(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        sections.forEachIndexed { index, section ->
+            val selected = section.id == focusedSection.value
+            Surface(
+                modifier = Modifier.focusRequester(tabRequesters[index]),
+                onClick = { onPick(section) },
+                shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(50)),
+                colors = ClickableSurfaceDefaults.colors(
+                    containerColor = if (selected) Palette.Block else Color.Transparent,
+                    contentColor = if (selected) Palette.Text else Palette.TextDim,
+                    focusedContainerColor = Palette.Highlight,
+                    focusedContentColor = Palette.OnHighlight,
+                ),
+                scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
+            ) {
+                Text(
+                    section.title,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 5.dp),
+                )
             }
         }
     }
@@ -329,7 +351,8 @@ private fun GuideRow(
     onLongClick: () -> Unit,
 ) {
     var rowFocused by remember { mutableStateOf(false) }
-    Row(Modifier.fillMaxWidth().height(RowHeight)) {
+    // Own layer, so scrolling the list moves recorded rows instead of redrawing them every frame.
+    Row(Modifier.fillMaxWidth().height(RowHeight).graphicsLayer()) {
         // Channel cell (not focusable; highlights with its row)
         Row(
             Modifier

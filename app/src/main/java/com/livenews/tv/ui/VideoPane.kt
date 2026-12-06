@@ -43,7 +43,11 @@ fun VideoPane(
             Box(Modifier.fillMaxSize().background(Color.Black))
         }
         when (status) {
-            PlaybackStatus.Loading -> Spinner(size = if (compact) 28.dp else 48.dp)
+            // Compact panes (guide preview, multi-view tiles) get a static label: no per-frame
+            // work while streams load, when the CPU is busiest. Full screen keeps the spinner.
+            PlaybackStatus.Loading ->
+                if (compact) Text("Loading…", color = Palette.TextDim, fontSize = 13.sp)
+                else Spinner(size = 48.dp)
             is PlaybackStatus.Retrying -> Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(4.dp),

@@ -23,12 +23,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
@@ -48,28 +52,27 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.livenews.tv.data.Channel
 import com.livenews.tv.player.LivePlayer
+import kotlinx.coroutines.launch
 
 // ---- Layout ---------------------------------------------------------------------------------
 
-/** Tile size and top-left positions for a 2-up row or 2x2 grid on a [width] x [height] screen. */
+/**
+ * Tile size and top-left positions for a 2-up row or 2x2 grid on a [width] x [height] screen.
+ * Tiles touch, with no gaps or safe-area margins: 4-up fills a 16:9 screen exactly; 2-up and
+ * 3-up are as large as 16:9 allows, centred.
+ */
 data class MultiLayout(val tileWidth: Dp, val tileHeight: Dp, val positions: List<DpOffset>)
-
-private val TileGap = 12.dp
 
 fun multiLayout(count: Int, width: Dp, height: Dp): MultiLayout {
     val rows = if (count <= 2) 1 else 2
-    val byWidth = (width - SafeH * 2 - TileGap) / 2
-    val byHeight = ((height - SafeV * 2 - TileGap * (rows - 1)) / rows) * (16f / 9f)
-    val tileW = minOf(byWidth, byHeight)
+    val tileW = minOf(width / 2, (height / rows) * (16f / 9f))
     val tileH = tileW * (9f / 16f)
-    val gridW = tileW * 2 + TileGap
-    val gridH = tileH * rows + TileGap * (rows - 1)
-    val left = (width - gridW) / 2
-    val top = (height - gridH) / 2
+    val left = (width - tileW * 2) / 2
+    val top = (height - tileH * rows) / 2
     val positions = (0 until count).map { i ->
         // With three feeds, the bottom one is centred under the top two.
-        val x = if (count == 3 && i == 2) (width - tileW) / 2 else left + (tileW + TileGap) * (i % 2)
-        DpOffset(x, top + (tileH + TileGap) * (i / 2))
+        val x = if (count == 3 && i == 2) (width - tileW) / 2 else left + tileW * (i % 2)
+        DpOffset(x, top + tileH * (i / 2))
     }
     return MultiLayout(tileW, tileH, positions)
 }
@@ -101,7 +104,6 @@ fun BoxScope.MultiViewOverlay(multi: MultiViewState, layout: MultiLayout) {
             .border(
                 width = if (multi.moving) 5.dp else 3.dp,
                 color = if (multi.moving) Palette.Live else Palette.Highlight,
-                shape = RoundedCornerShape(4.dp),
             )
     )
 }
@@ -119,17 +121,49 @@ fun MultiPicker(
 ) {
     val channels = state.channels
     val listState = rememberLazyListState()
-    val rowFocus = remember(channels) { channels.map { FocusRequester() } }
+    val scope = rememberCoroutineScope()
     val count = state.multiPicks.size
     val canStart = count >= 2
+    // One requester per row key, kept as rows come and go so focus isn't disturbed.
+    val requesters = remember { mutableMapOf<String, FocusRequester>() }
+    var focusedKey by remember { mutableStateOf<String?>(null) }
+    var focusedId by remember { mutableStateOf<String?>(null) }
 
-    LaunchedEffect(Unit) {
-        // Start on the highlighted tile's channel when opened from the grid.
-        val startId = state.multi?.let { it.channels[it.focus].id } ?: state.current?.id
-        val i = channels.indexOfFirst { it.id == startId }.coerceAtLeast(0)
-        listState.scrollToItem((i - 2).coerceAtLeast(0))
+    // The ticked channels first (in tile order), so they're easy to review and untick; then
+    // every channel under its region header, as in the channel list.
+    val items = remember(channels, state.sections, state.multiPicks) {
+        val byId = channels.associateBy { it.id }
+        val picked = state.multiPicks.mapNotNull { byId[it] }
+        buildList {
+            if (picked.isNotEmpty()) {
+                add(PickItem.Header("selected", "Selected"))
+                picked.forEach { add(PickItem.Row(it, inSelected = true)) }
+            }
+            state.sections.filter { it.id != TvViewModel.FAVORITES_ID }.forEach { section ->
+                add(PickItem.Header(section.id, section.title))
+                section.channels.forEach { add(PickItem.Row(it, inSelected = false)) }
+            }
+        }
+    }
+
+    // On opening: the very top of the list. Afterwards the focused row keeps focus; when a row
+    // leaves the Selected group, focus passes to the row that takes its place. If focus was
+    // lost anyway, recover to the same channel in the full list.
+    LaunchedEffect(items) {
+        val key = focusedKey
+        if (key != null && items.any { it.key == key }) return@LaunchedEffect
+        val target = if (key == null) {
+            listState.scrollToItem(0)
+            items.indexOfFirst { it is PickItem.Row }
+        } else {
+            items.indexOfFirst { it is PickItem.Row && !it.inSelected && it.channel.id == focusedId }
+        }
+        if (target < 0) return@LaunchedEffect
+        if (listState.layoutInfo.visibleItemsInfo.none { it.index == target }) {
+            listState.scrollToItem((target - 2).coerceAtLeast(0))
+        }
         withFrameNanos { }
-        runCatching { rowFocus[i].requestFocus() }
+        runCatching { requesters[items[target].key]?.requestFocus() }
     }
 
     Box(
@@ -181,14 +215,43 @@ fun MultiPicker(
             }
             Spacer(Modifier.height(10.dp))
             LazyColumn(state = listState, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                itemsIndexed(channels, key = { _, ch -> ch.id }) { index, ch ->
+                itemsIndexed(items, key = { _, item -> item.key }) { position, item ->
+                    if (item is PickItem.Header) {
+                        Text(
+                            item.title.uppercase(),
+                            color = Palette.TextDim,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 1.5.sp,
+                            modifier = Modifier.padding(
+                                start = 10.dp,
+                                top = if (position == 0) 0.dp else 10.dp,
+                                bottom = 2.dp,
+                            ),
+                        )
+                        return@itemsIndexed
+                    }
+                    val ch = (item as PickItem.Row).channel
                     val order = state.multiPicks.indexOf(ch.id)
+                    // Moving up onto the first row of a group also reveals the group's header.
+                    val headerAbove = position > 0 && items[position - 1] is PickItem.Header
                     Surface(
                         onClick = { onToggle(ch) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(44.dp)
-                            .focusRequester(rowFocus[index]),
+                            .focusRequester(requesters.getOrPut(item.key) { FocusRequester() })
+                            .onFocusChanged { f ->
+                                if (f.isFocused) {
+                                    focusedKey = item.key
+                                    focusedId = ch.id
+                                }
+                                if (f.isFocused && headerAbove &&
+                                    listState.layoutInfo.visibleItemsInfo.none { it.index == position - 1 && it.offset >= 0 }
+                                ) {
+                                    scope.launch { listState.animateScrollToItem(position - 1) }
+                                }
+                            },
                         shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(6.dp)),
                         colors = ClickableSurfaceDefaults.colors(
                             containerColor = Palette.Background,
@@ -223,6 +286,18 @@ fun MultiPicker(
                 }
             }
         }
+    }
+}
+
+private sealed interface PickItem {
+    val key: String
+
+    data class Header(val id: String, val title: String) : PickItem {
+        override val key get() = "h:$id"
+    }
+
+    data class Row(val channel: Channel, val inSelected: Boolean) : PickItem {
+        override val key get() = (if (inSelected) "s:" else "a:") + channel.id
     }
 }
 

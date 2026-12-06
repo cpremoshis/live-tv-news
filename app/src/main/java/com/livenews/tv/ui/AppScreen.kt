@@ -108,7 +108,12 @@ fun AppScreen(vm: TvViewModel) {
             enter = slideInHorizontally { -it },
             exit = slideOutHorizontally { -it },
         ) {
-            QuickList(state = state, onSelect = vm::select, onClose = vm::closeQuickList)
+            QuickList(
+                state = state,
+                onSelect = vm::select,
+                onToggleFavorite = vm::toggleFavorite,
+                onClose = vm::closeQuickList,
+            )
         }
 
         AnimatedVisibility(
