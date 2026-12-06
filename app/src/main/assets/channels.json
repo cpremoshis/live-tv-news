@@ -55,8 +55,22 @@
       ]
     },
     {
-      "id": "medi1-afrique",
+      "id": "al24-news",
       "number": 103,
+      "name": "AL24 News",
+      "category": "africa",
+      "country": "Algeria",
+      "language": "Arabic",
+      "logo": "https://i.imgur.com/vyVEXYL.png",
+      "source": "unverified",
+      "streams": [
+        "https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_1080p/chunks.m3u8",
+        "https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_720p/chunks.m3u8"
+      ]
+    },
+    {
+      "id": "medi1-afrique",
+      "number": 104,
       "name": "Medi1 TV Afrique",
       "category": "africa",
       "country": "Morocco",
@@ -69,7 +83,7 @@
     },
     {
       "id": "medi1-arabic",
-      "number": 104,
+      "number": 105,
       "name": "Medi1 TV Arabic",
       "category": "africa",
       "country": "Morocco",
@@ -82,7 +96,7 @@
     },
     {
       "id": "medi1-maghreb",
-      "number": 105,
+      "number": 106,
       "name": "Medi1 TV Maghreb",
       "category": "africa",
       "country": "Morocco",
@@ -95,7 +109,7 @@
     },
     {
       "id": "sabc-news",
-      "number": 106,
+      "number": 107,
       "name": "SABC News",
       "category": "africa",
       "country": "South Africa",
@@ -134,8 +148,21 @@
       ]
     },
     {
-      "id": "cbc-news",
+      "id": "canal-once",
       "number": 203,
+      "name": "Canal Once",
+      "category": "americas",
+      "country": "Mexico",
+      "language": "Spanish",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Canal_Once_logo_2025.png",
+      "source": "official",
+      "streams": [
+        "https://vivo.canaloncelive.tv/securepkgr3/oncemexico/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "cbc-news",
+      "number": 204,
       "name": "CBC News",
       "category": "americas",
       "country": "Canada",
@@ -149,7 +176,7 @@
     },
     {
       "id": "cbs-news-247",
-      "number": 204,
+      "number": 205,
       "name": "CBS News 24/7",
       "category": "americas",
       "country": "United States",
@@ -162,7 +189,7 @@
     },
     {
       "id": "global-news",
-      "number": 205,
+      "number": 206,
       "name": "Global News",
       "category": "americas",
       "country": "Canada",
@@ -175,7 +202,7 @@
     },
     {
       "id": "latina-noticias",
-      "number": 206,
+      "number": 207,
       "name": "Latina Noticias",
       "category": "americas",
       "country": "Peru",
@@ -189,7 +216,7 @@
     },
     {
       "id": "nbc-news-now",
-      "number": 207,
+      "number": 208,
       "name": "NBC News NOW",
       "category": "americas",
       "country": "United States",
@@ -203,7 +230,7 @@
     },
     {
       "id": "ntn24",
-      "number": 208,
+      "number": 209,
       "name": "NTN24",
       "category": "americas",
       "country": "Colombia",
@@ -216,7 +243,7 @@
     },
     {
       "id": "red-plus",
-      "number": 209,
+      "number": 210,
       "name": "Red+",
       "category": "americas",
       "country": "Colombia",
@@ -229,7 +256,7 @@
     },
     {
       "id": "rpp-tv",
-      "number": 210,
+      "number": 211,
       "name": "RPP TV",
       "category": "americas",
       "country": "Peru",
@@ -242,7 +269,7 @@
     },
     {
       "id": "t13",
-      "number": 211,
+      "number": 212,
       "name": "T13",
       "category": "americas",
       "country": "Chile",
@@ -255,7 +282,7 @@
     },
     {
       "id": "telesur-es",
-      "number": 212,
+      "number": 213,
       "name": "teleSUR",
       "category": "americas",
       "country": "Venezuela",
@@ -268,7 +295,7 @@
     },
     {
       "id": "telesur-en",
-      "number": 213,
+      "number": 214,
       "name": "teleSUR English",
       "category": "americas",
       "country": "Venezuela",
@@ -280,8 +307,21 @@
       ]
     },
     {
+      "id": "tv-brasil",
+      "number": 215,
+      "name": "TV Brasil",
+      "category": "americas",
+      "country": "Brazil",
+      "language": "Portuguese",
+      "logo": "https://commons.wikimedia.org/wiki/Special:FilePath/TV_Brasil_logo_2023.svg?width=640",
+      "source": "official",
+      "streams": [
+        "https://tvbrasil-stream.ebc.com.br/index.m3u8"
+      ]
+    },
+    {
       "id": "tv-marti",
-      "number": 214,
+      "number": 216,
       "name": "TV Martí",
       "category": "americas",
       "country": "United States",
@@ -294,7 +334,7 @@
     },
     {
       "id": "voa-persian",
-      "number": 215,
+      "number": 217,
       "name": "VOA Persian",
       "category": "americas",
       "country": "United States",
@@ -370,10 +410,10 @@
       "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/CGTN.svg/960px-CGTN.svg.png",
       "source": "official",
       "streams": [
+        "https://english-livebkali.cgtn.com/live/encgtn.m3u8",
         "https://hlspackager.akamaized.net/live/DB/CGTN_ENGLISH/HLS/CGTN_ENGLISH.m3u8",
         "https://amg00405-rakutentv-cgtn-rakuten-i9tar.amagi.tv/master.m3u8",
-        "https://english-livetx.cgtn.com/hls/yypdyyctzb_hd.m3u8",
-        "https://english-livebkali.cgtn.com/live/encgtn.m3u8"
+        "https://english-livetx.cgtn.com/hls/yypdyyctzb_hd.m3u8"
       ]
     },
     {
@@ -485,8 +525,60 @@
       ]
     },
     {
-      "id": "wion",
+      "id": "thai-pbs",
       "number": 314,
+      "name": "Thai PBS",
+      "category": "asia",
+      "country": "Thailand",
+      "language": "Thai",
+      "logo": "https://i.imgur.com/CwalZjr.png",
+      "source": "official",
+      "streams": [
+        "https://thaipbs-live.cdn.byteark.com/live/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "tvri-jakarta",
+      "number": 315,
+      "name": "TVRI Jakarta",
+      "category": "asia",
+      "country": "Indonesia",
+      "language": "Indonesian",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/TVRILogo2019.svg/960px-TVRILogo2019.svg.png",
+      "source": "official",
+      "streams": [
+        "https://ott-balancer.tvri.go.id/live/eds/DKI/hls/DKI.m3u8"
+      ]
+    },
+    {
+      "id": "tvri-world",
+      "number": 316,
+      "name": "TVRI World",
+      "category": "asia",
+      "country": "Indonesia",
+      "language": "English",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/TVRIWorld.png/960px-TVRIWorld.png",
+      "source": "official",
+      "streams": [
+        "https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8"
+      ]
+    },
+    {
+      "id": "vtv4",
+      "number": 317,
+      "name": "VTV4",
+      "category": "asia",
+      "country": "Vietnam",
+      "language": "Vietnamese / English",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/c/cd/VTV4_logo_2026.png",
+      "source": "official",
+      "streams": [
+        "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv4/master.m3u8"
+      ]
+    },
+    {
+      "id": "wion",
+      "number": 318,
       "name": "WION",
       "category": "asia",
       "country": "India",
@@ -525,8 +617,21 @@
       ]
     },
     {
-      "id": "schwab-network",
+      "id": "cnbc-tv18",
       "number": 403,
+      "name": "CNBC TV18",
+      "category": "business",
+      "country": "India",
+      "language": "English",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/CNBC_TV18_2026.svg/960px-CNBC_TV18_2026.svg.png",
+      "source": "official",
+      "streams": [
+        "https://n18syndication.akamaized.net/bpk-tv/CNBC_TV18_NW18_MOB/output01/index.m3u8"
+      ]
+    },
+    {
+      "id": "schwab-network",
+      "number": 404,
       "name": "Schwab Network",
       "category": "business",
       "country": "United States",
@@ -539,7 +644,7 @@
     },
     {
       "id": "yahoo-finance",
-      "number": 404,
+      "number": 405,
       "name": "Yahoo Finance",
       "category": "business",
       "country": "United States",
@@ -595,8 +700,22 @@
       ]
     },
     {
-      "id": "current-time",
+      "id": "bfm-tv",
       "number": 504,
+      "name": "BFM TV",
+      "category": "europe",
+      "country": "France",
+      "language": "French",
+      "logo": "https://i.imgur.com/YJCcczD.png",
+      "source": "official",
+      "streams": [
+        "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TV/index.m3u8?end=END&start=LIVE",
+        "https://live-cdn-stream-euw1.bfmtv.bct.nextradiotv.com/master.m3u8"
+      ]
+    },
+    {
+      "id": "current-time",
+      "number": 505,
       "name": "Current Time",
       "category": "europe",
       "country": "Czech Republic",
@@ -611,7 +730,7 @@
     },
     {
       "id": "dw-arabic",
-      "number": 505,
+      "number": 506,
       "name": "DW Arabic",
       "category": "europe",
       "country": "Germany",
@@ -624,7 +743,7 @@
     },
     {
       "id": "dw-espanol",
-      "number": 506,
+      "number": 507,
       "name": "DW Español",
       "category": "europe",
       "country": "Germany",
@@ -637,7 +756,7 @@
     },
     {
       "id": "dw-english",
-      "number": 507,
+      "number": 508,
       "name": "DW News",
       "category": "europe",
       "country": "Germany",
@@ -651,8 +770,34 @@
       ]
     },
     {
+      "id": "ert-news",
+      "number": 509,
+      "name": "ERT News",
+      "category": "europe",
+      "country": "Greece",
+      "language": "Greek",
+      "logo": "https://i.imgur.com/HXbsPfB.png",
+      "source": "official",
+      "streams": [
+        "https://ert-ucdn.broadpeak-aas.com/bpk-tv/ERTNews/default/index.m3u8"
+      ]
+    },
+    {
+      "id": "etv",
+      "number": 510,
+      "name": "ETV",
+      "category": "europe",
+      "country": "Estonia",
+      "language": "Estonian",
+      "logo": "https://i.imgur.com/5URjPgG.png",
+      "source": "official",
+      "streams": [
+        "https://sb.err.ee/live/etv.m3u8"
+      ]
+    },
+    {
       "id": "euronews-english",
-      "number": 508,
+      "number": 511,
       "name": "Euronews",
       "category": "europe",
       "country": "France",
@@ -665,7 +810,7 @@
     },
     {
       "id": "euronews-de",
-      "number": 509,
+      "number": 512,
       "name": "Euronews Deutsch",
       "category": "europe",
       "country": "France",
@@ -678,7 +823,7 @@
     },
     {
       "id": "euronews-es",
-      "number": 510,
+      "number": 513,
       "name": "Euronews Español",
       "category": "europe",
       "country": "France",
@@ -691,7 +836,7 @@
     },
     {
       "id": "euronews-fr",
-      "number": 511,
+      "number": 514,
       "name": "Euronews Français",
       "category": "europe",
       "country": "France",
@@ -704,7 +849,7 @@
     },
     {
       "id": "euronews-it",
-      "number": 512,
+      "number": 515,
       "name": "Euronews Italiano",
       "category": "europe",
       "country": "France",
@@ -717,7 +862,7 @@
     },
     {
       "id": "euronews-pl",
-      "number": 513,
+      "number": 516,
       "name": "Euronews Polska",
       "category": "europe",
       "country": "France",
@@ -730,7 +875,7 @@
     },
     {
       "id": "euronews-pt",
-      "number": 514,
+      "number": 517,
       "name": "Euronews Português",
       "category": "europe",
       "country": "France",
@@ -743,7 +888,7 @@
     },
     {
       "id": "euronews-ru",
-      "number": 515,
+      "number": 518,
       "name": "Euronews Russian",
       "category": "europe",
       "country": "France",
@@ -756,7 +901,7 @@
     },
     {
       "id": "france24-english",
-      "number": 516,
+      "number": 519,
       "name": "France 24",
       "category": "europe",
       "country": "France",
@@ -770,7 +915,7 @@
     },
     {
       "id": "france24-arabic",
-      "number": 517,
+      "number": 520,
       "name": "France 24 Arabic",
       "category": "europe",
       "country": "France",
@@ -783,7 +928,7 @@
     },
     {
       "id": "france24-espanol",
-      "number": 518,
+      "number": 521,
       "name": "France 24 Español",
       "category": "europe",
       "country": "France",
@@ -796,7 +941,7 @@
     },
     {
       "id": "france24-francais",
-      "number": 519,
+      "number": 522,
       "name": "France 24 Français",
       "category": "europe",
       "country": "France",
@@ -809,7 +954,7 @@
     },
     {
       "id": "iran-international",
-      "number": 520,
+      "number": 523,
       "name": "Iran International",
       "category": "europe",
       "country": "United Kingdom",
@@ -822,7 +967,7 @@
     },
     {
       "id": "rt",
-      "number": 521,
+      "number": 524,
       "name": "RT",
       "category": "europe",
       "country": "Russia",
@@ -835,7 +980,7 @@
     },
     {
       "id": "rt-arabic",
-      "number": 522,
+      "number": 525,
       "name": "RT Arabic",
       "category": "europe",
       "country": "Russia",
@@ -848,7 +993,7 @@
     },
     {
       "id": "rt-documentary",
-      "number": 523,
+      "number": 526,
       "name": "RT Documentary",
       "category": "europe",
       "country": "Russia",
@@ -862,7 +1007,7 @@
     },
     {
       "id": "rt-espanol",
-      "number": 524,
+      "number": 527,
       "name": "RT en Español",
       "category": "europe",
       "country": "Russia",
@@ -874,8 +1019,22 @@
       ]
     },
     {
+      "id": "rtp-noticias",
+      "number": 528,
+      "name": "RTP Notícias",
+      "category": "europe",
+      "country": "Portugal",
+      "language": "Portuguese",
+      "logo": "https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/rtpnoticias_2026.png",
+      "source": "official",
+      "streams": [
+        "https://streaming-live.rtp.pt/livetvhlsDVR/rtpnHDdvr.smil/playlist.m3u8",
+        "https://streaming-live.rtp.pt/livetvhlsDVR/rtpndvr.smil/playlist.m3u8"
+      ]
+    },
+    {
       "id": "rtve-24h",
-      "number": 525,
+      "number": 529,
       "name": "RTVE",
       "category": "europe",
       "country": "Spain",
@@ -888,7 +1047,7 @@
     },
     {
       "id": "tagesschau24",
-      "number": 526,
+      "number": 530,
       "name": "tagesschau24",
       "category": "europe",
       "country": "Germany",
@@ -901,7 +1060,7 @@
     },
     {
       "id": "tv5monde-info",
-      "number": 527,
+      "number": 531,
       "name": "TV5Monde Info",
       "category": "europe",
       "country": "France",
@@ -915,7 +1074,7 @@
     },
     {
       "id": "tvp-world",
-      "number": 528,
+      "number": 532,
       "name": "TVP World",
       "category": "europe",
       "country": "Poland",
@@ -928,7 +1087,7 @@
     },
     {
       "id": "tv-rain",
-      "number": 529,
+      "number": 533,
       "name": "TV Rain",
       "category": "europe",
       "country": "Netherlands",
@@ -937,6 +1096,19 @@
       "source": "official",
       "streams": [
         "https://wl.tvrain.tv/transcode/ngrp:ses_all/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "tvr-info",
+      "number": 534,
+      "name": "TVR Info",
+      "category": "europe",
+      "country": "Romania",
+      "language": "Romanian",
+      "logo": "https://i.imgur.com/7oE7ThR.png",
+      "source": "official",
+      "streams": [
+        "https://tvr-info.lg.mncdn.com/tvrinfo/smil:tvrinfo.smil/playlist.m3u8"
       ]
     },
     {
@@ -1077,8 +1249,21 @@
       ]
     },
     {
-      "id": "kan-11",
+      "id": "i24-news-he",
       "number": 611,
+      "name": "i24NEWS Hebrew",
+      "category": "middle-east",
+      "country": "Israel",
+      "language": "Hebrew",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/LOGO_i24NEWS.png/960px-LOGO_i24NEWS.png",
+      "source": "official",
+      "streams": [
+        "https://i24newshebrew-cdn.encoders.immergo.tv/master.m3u8"
+      ]
+    },
+    {
+      "id": "kan-11",
+      "number": 612,
       "name": "Kan 11",
       "category": "middle-east",
       "country": "Israel",
@@ -1091,7 +1276,7 @@
     },
     {
       "id": "knesset-channel",
-      "number": 612,
+      "number": 613,
       "name": "Knesset Channel",
       "category": "middle-east",
       "country": "Israel",
@@ -1104,7 +1289,7 @@
     },
     {
       "id": "palestine-tv",
-      "number": 613,
+      "number": 614,
       "name": "Palestine TV",
       "category": "middle-east",
       "country": "Palestine",
@@ -1117,7 +1302,7 @@
     },
     {
       "id": "press-tv",
-      "number": 614,
+      "number": 615,
       "name": "Press TV",
       "category": "middle-east",
       "country": "Iran",
@@ -1130,7 +1315,7 @@
     },
     {
       "id": "press-tv-fr",
-      "number": 615,
+      "number": 616,
       "name": "Press TV Français",
       "category": "middle-east",
       "country": "Iran",
@@ -1143,7 +1328,7 @@
     },
     {
       "id": "sky-news-arabia",
-      "number": 616,
+      "number": 617,
       "name": "Sky News Arabia",
       "category": "middle-east",
       "country": "United Arab Emirates",
@@ -1157,7 +1342,7 @@
     },
     {
       "id": "trt-arabi",
-      "number": 617,
+      "number": 618,
       "name": "TRT Arabi",
       "category": "middle-east",
       "country": "Türkiye",
@@ -1170,7 +1355,7 @@
     },
     {
       "id": "trt-haber",
-      "number": 618,
+      "number": 619,
       "name": "TRT Haber",
       "category": "middle-east",
       "country": "Türkiye",
@@ -1183,7 +1368,7 @@
     },
     {
       "id": "trt-world",
-      "number": 619,
+      "number": 620,
       "name": "TRT World",
       "category": "middle-east",
       "country": "Türkiye",
