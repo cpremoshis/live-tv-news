@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
@@ -33,7 +34,10 @@ fun VideoPane(
     modifier: Modifier = Modifier,
 ) {
     val presentation = rememberPresentationState(player)
-    Box(modifier.background(Color.Black), contentAlignment = Alignment.Center) {
+    // clipToBounds: on Android 11 and older, a SurfaceView makes its see-through hole by
+    // clearing everything inside its clip, and Compose doesn't clip embedded views. Without
+    // this, the guide preview erased the whole guide on the Shield (Android 11).
+    Box(modifier.clipToBounds().background(Color.Black), contentAlignment = Alignment.Center) {
         PlayerSurface(
             player = player,
             surfaceType = SURFACE_TYPE_SURFACE_VIEW,
