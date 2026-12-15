@@ -571,12 +571,11 @@ final class AppModel {
         }
     }
 
-    /// The mouse moved over the window: bring back the pointer, window buttons and banner.
+    /// The mouse moved over the window: bring back the pointer and window buttons.
     func pointerMoved() {
         guard Date().timeIntervalSince(lastPointerMove) > 0.3 else { return }
         lastPointerMove = Date()
         pointerActive = true
-        if mode == .watching, current != nil { showBanner() }
         pointerTask?.cancel()
         pointerTask = after(3) { $0.pointerActive = false }
     }

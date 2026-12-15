@@ -135,7 +135,7 @@ struct RootView: View {
     }
 }
 
-/// Bottom "now watching" banner shown after a channel change, on Return or when the mouse moves.
+/// Bottom "now watching" banner shown after a channel change, on Return or on a click.
 struct InfoBanner: View {
     let model: AppModel
     let channel: Channel
