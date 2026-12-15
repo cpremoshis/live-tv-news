@@ -29,6 +29,10 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
+            // Signed with this Mac's debug key so it installs over debug builds and keeps settings.
+            // Use this build on the TVs: Android can't fully compile debug builds, which makes
+            // fast guide scrolling stutter. A Play Store release would need its own key.
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
