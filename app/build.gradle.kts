@@ -17,8 +17,13 @@ android {
         versionCode = 1
         versionName = "0.1.0"
 
-        // URL of the hosted channel list (JSON). Empty = use the copy bundled in assets.
-        buildConfigField("String", "CHANNEL_LIST_URL", "\"\"")
+        // URL of the hosted channel list (JSON), read at each launch: the copy on this repo's main
+        // branch, so pushing channels.json updates installed apps. Empty = use the bundled copy.
+        buildConfigField(
+            "String",
+            "CHANNEL_LIST_URL",
+            "\"https://raw.githubusercontent.com/cpremoshis/live-tv-news/main/app/src/main/assets/channels.json\"",
+        )
     }
 
     buildTypes {
