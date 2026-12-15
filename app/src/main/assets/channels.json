@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-05",
+  "updated": "2026-12-15",
   "categories": [
     {
       "id": "africa",
@@ -682,7 +682,8 @@
       "logo": "https://upload.wikimedia.org/wikipedia/en/2/2b/BBC_News_Arabic_logo.png",
       "source": "official",
       "streams": [
-        "https://vs-cmaf-pushb-ww.live.cf.md.bbci.co.uk/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/pc_hd_abr_v2.mpd"
+        "https://vs-cmaf-pushb-ww.live.cf.md.bbci.co.uk/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/pc_hd_abr_v2.mpd",
+        "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/mobile_wifi_main_hd_abr_v2.m3u8"
       ]
     },
     {
@@ -1046,8 +1047,22 @@
       ]
     },
     {
-      "id": "tagesschau24",
+      "id": "sky-news",
       "number": 530,
+      "name": "Sky News",
+      "category": "europe",
+      "country": "United Kingdom",
+      "language": "English",
+      "logo": "https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb1404.png",
+      "source": "official",
+      "streams": [
+        "https://linear901-oo-hls0-prd-gtm.delivery.skycdp.com/17501/sde-fast-skynews/master.m3u8",
+        "https://linear901-oo-hls0-prd-gtm.delivery.skycdp.com/v1/master/6404a5d732e04991ed59ac7790b61cc065c9aabd/prod-gb-lin-skynews-hls-25-web/master.m3u8?ads.cdn=https://linear901-oo-hls0-prd-gtm.delivery.skycdp.com&ads.csid=sitesection:SkyNews:Web&manifest.mthost=7a38d30e7dd84cd0872ab4f691c38f58&manifest.region=mediatailor.eu-west-1.amazonaws.com"
+      ]
+    },
+    {
+      "id": "tagesschau24",
+      "number": 531,
       "name": "tagesschau24",
       "category": "europe",
       "country": "Germany",
@@ -1060,7 +1075,7 @@
     },
     {
       "id": "tv5monde-info",
-      "number": 531,
+      "number": 532,
       "name": "TV5Monde Info",
       "category": "europe",
       "country": "France",
@@ -1074,7 +1089,7 @@
     },
     {
       "id": "tvp-world",
-      "number": 532,
+      "number": 533,
       "name": "TVP World",
       "category": "europe",
       "country": "Poland",
@@ -1087,7 +1102,7 @@
     },
     {
       "id": "tv-rain",
-      "number": 533,
+      "number": 534,
       "name": "TV Rain",
       "category": "europe",
       "country": "Netherlands",
@@ -1100,7 +1115,7 @@
     },
     {
       "id": "tvr-info",
-      "number": 534,
+      "number": 535,
       "name": "TVR Info",
       "category": "europe",
       "country": "Romania",
