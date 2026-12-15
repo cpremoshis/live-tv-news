@@ -1,0 +1,42 @@
+name: LiveNews
+options:
+  bundleIdPrefix: com.livenews
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+targets:
+  LiveNews:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Assets.xcassets
+      # The lineup and logos are shared with the Android app, so there is one copy to edit.
+      - path: ../app/src/main/assets/channels.json
+        buildPhase: resources
+      - path: ../app/src/main/assets/logos
+        type: folder
+        buildPhase: resources
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Live News
+        CFBundleName: Live News
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.news
+        # Some channels (CCTV, Al-Manar) are only available over plain HTTP.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.livenews.mac
+        PRODUCT_NAME: Live News
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
