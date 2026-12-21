@@ -17,12 +17,13 @@ android {
         versionCode = 1
         versionName = "0.1.0"
 
-        // URL of the hosted channel list (JSON), read at each launch: the copy on this repo's main
-        // branch, so pushing channels.json updates installed apps. Empty = use the bundled copy.
+        // URL of the hosted channel list (JSON), read at each launch: lineup/channels.json on this
+        // repo's main branch, so pushing it updates installed apps. Logos load from the URLs in it.
+        // Nothing is bundled: the app needs this (or its last downloaded copy) to show channels.
         buildConfigField(
             "String",
             "CHANNEL_LIST_URL",
-            "\"https://raw.githubusercontent.com/cpremoshis/live-tv-news/main/app/src/main/assets/channels.json\"",
+            "\"https://raw.githubusercontent.com/cpremoshis/live-tv-news/main/lineup/channels.json\"",
         )
     }
 
@@ -34,6 +35,12 @@ android {
             // fast guide scrolling stutter. A Play Store release would need its own key.
             signingConfig = signingConfigs.getByName("debug")
         }
+    }
+
+    androidResources {
+        // assets/channels.json is only a copy for builds from before 2026-12-21, which download
+        // the list from that path. Keep it out of the APK; delete it once no such build is in use.
+        ignoreAssetsPatterns += "!channels.json"
     }
 
     buildFeatures {

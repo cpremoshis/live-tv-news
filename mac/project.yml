@@ -18,12 +18,6 @@ targets:
     sources:
       - path: Sources
       - path: Assets.xcassets
-      # The lineup and logos are shared with the Android app, so there is one copy to edit.
-      - path: ../app/src/main/assets/channels.json
-        buildPhase: resources
-      - path: ../app/src/main/assets/logos
-        type: folder
-        buildPhase: resources
     info:
       path: Info.plist
       properties:

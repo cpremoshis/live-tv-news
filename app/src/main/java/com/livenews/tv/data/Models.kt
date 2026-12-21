@@ -2,7 +2,7 @@ package com.livenews.tv.data
 
 import kotlinx.serialization.Serializable
 
-/** The channel list file (bundled in assets/channels.json, optionally hosted remotely). */
+/** The channel list file (lineup/channels.json in this repo, downloaded at each launch). */
 @Serializable
 data class ChannelLineup(
     val version: Int = 1,

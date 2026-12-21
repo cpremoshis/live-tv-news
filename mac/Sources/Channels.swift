@@ -1,7 +1,7 @@
 import Foundation
 import os
 
-/// The channel list file, shared with the Android app (app/src/main/assets/channels.json).
+/// The channel list file, shared with the Android app (lineup/channels.json).
 struct ChannelLineup: Decodable {
     var categories: [Category]
     var channels: [Channel]
@@ -29,13 +29,13 @@ struct Channel: Decodable, Identifiable, Equatable {
     }
 }
 
-/// Loads the lineup: the hosted file (cached on success), then the last cached copy, then the
-/// copy built into the app.
+/// Loads the lineup: the hosted file (cached on success), then the last cached copy. Nothing is
+/// built into the app, so the first launch needs the network.
 enum ChannelRepository {
     /// Same as CHANNEL_LIST_URL in the Android build: the copy on this repo's main branch, so
-    /// pushing channels.json updates installed apps. Empty = use the built-in list.
+    /// pushing lineup/channels.json updates installed apps.
     private static let remoteURL =
-        "https://raw.githubusercontent.com/cpremoshis/live-tv-news/main/app/src/main/assets/channels.json"
+        "https://raw.githubusercontent.com/cpremoshis/live-tv-news/main/lineup/channels.json"
     private static let log = Logger(subsystem: "com.livenews.mac", category: "Channels")
 
     private static var cacheFile: URL {
@@ -43,25 +43,20 @@ enum ChannelRepository {
     }
 
     static func load() async throws -> ChannelLineup {
-        if let url = URL(string: remoteURL) {
-            do {
-                let request = URLRequest(url: url, timeoutInterval: 10)
-                let (data, response) = try await URLSession.shared.data(for: request)
-                guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-                let lineup = try parse(data)
-                try? FileManager.default.createDirectory(
-                    at: cacheFile.deletingLastPathComponent(), withIntermediateDirectories: true)
-                try? data.write(to: cacheFile)
-                return lineup
-            } catch {
-                log.warning("Remote channel list unavailable, falling back: \(error)")
-            }
-            if let data = try? Data(contentsOf: cacheFile), let lineup = try? parse(data) { return lineup }
+        let url = URL(string: remoteURL)!
+        do {
+            let request = URLRequest(url: url, timeoutInterval: 10)
+            let (data, response) = try await URLSession.shared.data(for: request)
+            guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
+            let lineup = try parse(data)
+            try? FileManager.default.createDirectory(
+                at: cacheFile.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try? data.write(to: cacheFile)
+            return lineup
+        } catch {
+            log.warning("Remote channel list unavailable, falling back: \(error)")
         }
-        guard let bundled = Bundle.main.url(forResource: "channels", withExtension: "json") else {
-            throw CocoaError(.fileNoSuchFile)
-        }
-        return try parse(Data(contentsOf: bundled))
+        return try parse(Data(contentsOf: cacheFile))
     }
 
     private static func parse(_ data: Data) throws -> ChannelLineup {

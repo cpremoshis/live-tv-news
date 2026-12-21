@@ -93,15 +93,11 @@ class TvViewModel(app: Application) : AndroidViewModel(app) {
                 repo.load()
             } catch (e: Exception) {
                 Log.e(TAG, "No channel list available", e)
-                _state.update { it.copy(loading = false, error = "Couldn't load the channel list.") }
+                _state.update { it.copy(loading = false, error = "Couldn't download the channel list. Check the internet connection and reopen the app.") }
                 return@launch
             }
             Log.i(TAG, "Loaded ${lineup.channels.size} channels")
-            val assets = repo.bundledLogos()
-            val logos = lineup.channels.associate { ch ->
-                ch.id to ("${ch.id}.png".takeIf { it in assets }
-                    ?.let { "file:///android_asset/logos/$it" } ?: ch.logo)
-            }
+            val logos = lineup.channels.associate { it.id to it.logo }
             val multiMax = withContext(Dispatchers.Default) {
                 DeviceCaps.maxConcurrentVideoDecoders().coerceIn(1, MAX_TILES)
             }

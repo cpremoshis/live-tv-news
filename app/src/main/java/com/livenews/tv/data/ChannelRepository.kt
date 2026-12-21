@@ -11,10 +11,8 @@ import java.io.File
 import java.util.concurrent.TimeUnit
 
 /**
- * Loads the channel lineup. Order of preference:
- *  1. the hosted file at [remoteUrl] (cached on success),
- *  2. the last successfully fetched copy,
- *  3. the copy bundled in assets/channels.json.
+ * Loads the channel lineup: the hosted file at [remoteUrl] (cached on success), else the last
+ * successfully fetched copy. Nothing is bundled, so the first launch needs the network.
  */
 class ChannelRepository(
     private val context: Context,
@@ -27,12 +25,8 @@ class ChannelRepository(
         .build()
 
     suspend fun load(): ChannelLineup = withContext(Dispatchers.IO) {
-        fetchRemote() ?: readCache() ?: readBundled()
+        fetchRemote() ?: readCache() ?: error("Channel list unavailable and nothing cached yet")
     }
-
-    /** File names under assets/logos, used to prefer bundled logos over remote URLs. */
-    fun bundledLogos(): Set<String> =
-        context.assets.list("logos")?.toSet() ?: emptySet()
 
     private fun fetchRemote(): ChannelLineup? {
         if (remoteUrl.isBlank()) return null
@@ -52,9 +46,6 @@ class ChannelRepository(
             .onFailure { Log.w(TAG, "Cached channel list unreadable", it) }
             .getOrNull()
     }
-
-    private fun readBundled(): ChannelLineup =
-        parse(context.assets.open("channels.json").bufferedReader().use { it.readText() })
 
     private fun parse(text: String): ChannelLineup {
         val lineup = json.decodeFromString<ChannelLineup>(text)

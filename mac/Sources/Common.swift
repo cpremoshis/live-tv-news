@@ -34,39 +34,68 @@ enum Metrics {
     static let top: CGFloat = 40
 }
 
+/// Downloads channel logos from the URLs in the channel list and keeps them in memory and in a
+/// disk cache, so they still show when GitHub can't be reached.
 @MainActor
-private enum LogoCache {
+private enum LogoStore {
     private static var images: [String: NSImage] = [:]
+    private static var loading: [String: Task<NSImage?, Never>] = [:]
+    private static let session: URLSession = {
+        let config = URLSessionConfiguration.default
+        config.urlCache = URLCache(
+            memoryCapacity: 4 << 20, diskCapacity: 50 << 20,
+            directory: URL.cachesDirectory.appending(path: "Logos"))
+        return URLSession(configuration: config)
+    }()
 
-    static func image(for id: String) -> NSImage? {
-        if let image = images[id] { return image }
-        guard let url = Bundle.main.url(forResource: id, withExtension: "png", subdirectory: "logos"),
-              let image = NSImage(contentsOf: url) else { return nil }
-        images[id] = image
+    static func cached(_ url: String?) -> NSImage? {
+        url.flatMap { images[$0] }
+    }
+
+    static func load(_ urlString: String?) async -> NSImage? {
+        guard let urlString, let url = URL(string: urlString) else { return nil }
+        if let image = images[urlString] { return image }
+        if let task = loading[urlString] { return await task.value }
+        let task = Task<NSImage?, Never> {
+            // Fresh copy if possible; otherwise whatever is cached, however old.
+            for policy in [URLRequest.CachePolicy.useProtocolCachePolicy, .returnCacheDataDontLoad] {
+                let request = URLRequest(url: url, cachePolicy: policy, timeoutInterval: 15)
+                if let (data, response) = try? await session.data(for: request),
+                   (response as? HTTPURLResponse)?.statusCode ?? 200 == 200,
+                   let image = NSImage(data: data) {
+                    return image
+                }
+            }
+            return nil
+        }
+        loading[urlString] = task
+        let image = await task.value
+        loading[urlString] = nil
+        if let image { images[urlString] = image }
         return image
     }
 }
 
-/// Channel logo from the app bundle or its URL, falling back to a monogram. Drawn on a light
+/// Channel logo from the URL in the channel list, falling back to a monogram. Drawn on a light
 /// tile because most broadcaster logos are designed for white backgrounds.
 struct ChannelLogo: View {
     let channel: Channel
     var padding: CGFloat = 6
     var starred = false
+    @State private var loaded: NSImage?
 
     var body: some View {
         Group {
-            if let image = LogoCache.image(for: channel.id) {
+            if let image = LogoStore.cached(channel.logo) ?? loaded {
                 Image(nsImage: image).resizable().interpolation(.high).scaledToFit()
             } else {
-                AsyncImage(url: channel.logo.flatMap(URL.init(string:))) { image in
-                    image.resizable().scaledToFit()
-                } placeholder: {
-                    Text(channel.name.split(separator: " ").prefix(2).map { $0.prefix(1) }.joined().uppercased())
-                        .font(.system(size: 16, weight: .bold))
-                        .foregroundStyle(Palette.onHighlight)
-                }
+                Text(channel.name.split(separator: " ").prefix(2).map { $0.prefix(1) }.joined().uppercased())
+                    .font(.system(size: 16, weight: .bold))
+                    .foregroundStyle(Palette.onHighlight)
             }
+        }
+        .task(id: channel.logo) {
+            loaded = await LogoStore.load(channel.logo)
         }
         .padding(padding)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

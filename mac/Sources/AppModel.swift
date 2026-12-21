@@ -105,7 +105,7 @@ final class AppModel {
             pointerMoved()
         } catch {
             loading = false
-            self.error = "Couldn't load the channel list."
+            self.error = "Couldn't download the channel list. Check the internet connection and reopen the app."
         }
     }
 
