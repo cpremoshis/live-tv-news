@@ -44,7 +44,7 @@ private enum LogoStore {
         let config = URLSessionConfiguration.default
         config.urlCache = URLCache(
             memoryCapacity: 4 << 20, diskCapacity: 50 << 20,
-            directory: URL.cachesDirectory.appending(path: "Logos"))
+            directory: URL.cachesDirectory.appending(path: "com.livenews.mac/Logos"))
         return URLSession(configuration: config)
     }()
 
