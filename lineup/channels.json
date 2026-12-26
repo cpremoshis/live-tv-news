@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-21",
+  "updated": "2026-12-25",
   "categories": [
     {
       "id": "africa",
@@ -965,8 +965,40 @@
       ]
     },
     {
-      "id": "rt",
+      "id": "radio-vaticana-it",
       "number": 524,
+      "name": "Radio Vaticana",
+      "category": "europe",
+      "country": "Vatican City",
+      "language": "Italian",
+      "logo": "https://raw.githubusercontent.com/cpremoshis/live-tv-news/main/lineup/logos/radio-vaticana-it.png",
+      "source": "official",
+      "audioOnly": true,
+      "artwork": "https://raw.githubusercontent.com/cpremoshis/live-tv-news/main/lineup/artwork/radio-vaticana.png",
+      "streams": [
+        "https://radio.vaticannews.va/stream-it",
+        "https://radio.vaticannews.va/stream-it-b"
+      ]
+    },
+    {
+      "id": "radio-vaticana-en",
+      "number": 525,
+      "name": "Radio Vaticana English",
+      "category": "europe",
+      "country": "Vatican City",
+      "language": "English",
+      "logo": "https://raw.githubusercontent.com/cpremoshis/live-tv-news/main/lineup/logos/radio-vaticana-en.png",
+      "source": "official",
+      "audioOnly": true,
+      "artwork": "https://raw.githubusercontent.com/cpremoshis/live-tv-news/main/lineup/artwork/radio-vaticana.png",
+      "streams": [
+        "https://radio.vaticannews.va/stream-en",
+        "https://radio.vaticannews.va/stream-en-b"
+      ]
+    },
+    {
+      "id": "rt",
+      "number": 526,
       "name": "RT",
       "category": "europe",
       "country": "Russia",
@@ -979,7 +1011,7 @@
     },
     {
       "id": "rt-arabic",
-      "number": 525,
+      "number": 527,
       "name": "RT Arabic",
       "category": "europe",
       "country": "Russia",
@@ -992,7 +1024,7 @@
     },
     {
       "id": "rt-documentary",
-      "number": 526,
+      "number": 528,
       "name": "RT Documentary",
       "category": "europe",
       "country": "Russia",
@@ -1006,7 +1038,7 @@
     },
     {
       "id": "rt-espanol",
-      "number": 527,
+      "number": 529,
       "name": "RT en Español",
       "category": "europe",
       "country": "Russia",
@@ -1019,7 +1051,7 @@
     },
     {
       "id": "rtp-noticias",
-      "number": 528,
+      "number": 530,
       "name": "RTP Notícias",
       "category": "europe",
       "country": "Portugal",
@@ -1033,7 +1065,7 @@
     },
     {
       "id": "rtve-24h",
-      "number": 529,
+      "number": 531,
       "name": "RTVE",
       "category": "europe",
       "country": "Spain",
@@ -1046,7 +1078,7 @@
     },
     {
       "id": "sky-news",
-      "number": 530,
+      "number": 532,
       "name": "Sky News",
       "category": "europe",
       "country": "United Kingdom",
@@ -1060,7 +1092,7 @@
     },
     {
       "id": "tagesschau24",
-      "number": 531,
+      "number": 533,
       "name": "tagesschau24",
       "category": "europe",
       "country": "Germany",
@@ -1073,7 +1105,7 @@
     },
     {
       "id": "tv5monde-info",
-      "number": 532,
+      "number": 534,
       "name": "TV5Monde Info",
       "category": "europe",
       "country": "France",
@@ -1087,7 +1119,7 @@
     },
     {
       "id": "tvp-world",
-      "number": 533,
+      "number": 535,
       "name": "TVP World",
       "category": "europe",
       "country": "Poland",
@@ -1100,7 +1132,7 @@
     },
     {
       "id": "tv-rain",
-      "number": 534,
+      "number": 536,
       "name": "TV Rain",
       "category": "europe",
       "country": "Netherlands",
@@ -1113,7 +1145,7 @@
     },
     {
       "id": "tvr-info",
-      "number": 535,
+      "number": 537,
       "name": "TVR Info",
       "category": "europe",
       "country": "Romania",
