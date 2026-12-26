@@ -1,7 +1,8 @@
 import AVFoundation
 import SwiftUI
 
-/// The live video, letterboxed to its aspect ratio, with loading / retry status on top.
+/// The live video, letterboxed to its aspect ratio, with loading / retry status on top. An
+/// audio-only channel shows its artwork instead.
 struct VideoPane: View {
     let player: LivePlayer
     /// Guide preview and multi-view tiles show smaller status text.
@@ -10,6 +11,9 @@ struct VideoPane: View {
     var body: some View {
         ZStack {
             PlayerSurface(player: player.player)
+            if let still = player.channel?.stillImage {
+                StillImage(url: still)
+            }
             switch player.status {
             case .idle, .playing:
                 EmptyView()
@@ -28,6 +32,22 @@ struct VideoPane: View {
             }
         }
         .background(.black)
+    }
+}
+
+/// Radio artwork, fitted to the pane. Nothing is drawn until it has loaded.
+private struct StillImage: View {
+    let url: String
+    @State private var loaded: NSImage?
+
+    var body: some View {
+        Group {
+            if let image = LogoStore.cached(url) ?? loaded {
+                Image(nsImage: image).resizable().interpolation(.high).scaledToFit()
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .task(id: url) { loaded = await LogoStore.load(url) }
     }
 }
 

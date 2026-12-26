@@ -18,7 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
-import com.livenews.tv.data.Channel
+import com.livenews.core.data.Channel
 
 /** Bottom "now watching" banner shown after a channel change or on OK. */
 @Composable

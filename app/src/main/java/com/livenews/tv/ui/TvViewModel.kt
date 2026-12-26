@@ -4,13 +4,17 @@ import android.app.Application
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.livenews.tv.BuildConfig
-import com.livenews.tv.data.Channel
-import com.livenews.tv.data.ChannelLineup
-import com.livenews.tv.data.ChannelRepository
-import com.livenews.tv.data.UserPrefs
-import com.livenews.tv.player.DeviceCaps
-import com.livenews.tv.player.LivePlayer
+import com.livenews.core.BuildConfig
+import com.livenews.core.data.Channel
+import com.livenews.core.data.ChannelLineup
+import com.livenews.core.data.FAVORITES_SECTION_ID
+import com.livenews.core.data.GuideSection
+import com.livenews.core.data.buildSections
+import com.livenews.core.data.locationLabel
+import com.livenews.core.data.ChannelRepository
+import com.livenews.core.data.UserPrefs
+import com.livenews.core.player.DeviceCaps
+import com.livenews.core.player.LivePlayer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -37,8 +41,6 @@ data class MultiViewState(
 ) {
     val moving: Boolean get() = moveOrigin != null
 }
-
-data class GuideSection(val id: String, val title: String, val channels: List<Channel>)
 
 data class UiState(
     val loading: Boolean = true,
@@ -68,10 +70,7 @@ data class UiState(
      * Per-channel location label: its country (or its category if no country is set), plus its
      * language.
      */
-    fun location(ch: Channel): String {
-        val place = ch.country ?: categoryName(ch)
-        return if (ch.language != null) "$place  ·  ${ch.language}" else place
-    }
+    fun location(ch: Channel): String = ch.locationLabel(categoryName(ch))
 }
 
 class TvViewModel(app: Application) : AndroidViewModel(app) {
@@ -402,22 +401,9 @@ class TvViewModel(app: Application) : AndroidViewModel(app) {
         livePlayer.release()
     }
 
-    private fun buildSections(lineup: ChannelLineup, favorites: Set<String>): List<GuideSection> {
-        val sections = mutableListOf<GuideSection>()
-        val favs = lineup.channels.filter { it.id in favorites }
-        if (favs.isNotEmpty()) sections += GuideSection(FAVORITES_ID, "Favorites", favs)
-        val known = lineup.categories.map { it.id }.toSet()
-        lineup.categories.forEach { cat ->
-            val chans = lineup.channels.filter { it.category == cat.id }
-            if (chans.isNotEmpty()) sections += GuideSection(cat.id, cat.name, chans)
-        }
-        val other = lineup.channels.filter { it.category !in known }
-        if (other.isNotEmpty()) sections += GuideSection("other", "Other", other)
-        return sections
-    }
 
     companion object {
-        const val FAVORITES_ID = "favorites"
+        const val FAVORITES_ID = FAVORITES_SECTION_ID
         private const val TAG = "TvViewModel"
         private const val BANNER_MS = 4_500L
         private const val PREVIEW_DELAY_MS = 500L

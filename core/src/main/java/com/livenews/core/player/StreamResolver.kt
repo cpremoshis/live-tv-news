@@ -1,4 +1,4 @@
-package com.livenews.tv.player
+package com.livenews.core.player
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

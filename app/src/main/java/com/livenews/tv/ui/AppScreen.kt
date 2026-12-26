@@ -30,6 +30,7 @@ private val PreviewHeight = 189.dp // 16:9
 fun AppScreen(vm: TvViewModel) {
     val state by vm.state.collectAsStateWithLifecycle()
     val status by vm.livePlayer.status.collectAsStateWithLifecycle()
+    val stillImage by vm.livePlayer.stillImage.collectAsStateWithLifecycle()
 
     // BACK: closes panels; in multi-view leaves the grid; full screen opened from multi-view
     // returns to the grid; otherwise opens the guide. In the guide it is not handled (exits).
@@ -61,6 +62,7 @@ fun AppScreen(vm: TvViewModel) {
         VideoPane(
             player = vm.livePlayer.player,
             status = status,
+            stillImage = stillImage,
             compact = state.mode == Mode.Guide || multi != null,
             modifier = when {
                 multi != null && layout != null -> Modifier

@@ -34,10 +34,10 @@ enum Metrics {
     static let top: CGFloat = 40
 }
 
-/// Downloads channel logos from the URLs in the channel list and keeps them in memory and in a
-/// disk cache, so they still show when GitHub can't be reached.
+/// Downloads channel logos (and radio artwork) from the URLs in the channel list and keeps them
+/// in memory and in a disk cache, so they still show when GitHub can't be reached.
 @MainActor
-private enum LogoStore {
+enum LogoStore {
     private static var images: [String: NSImage] = [:]
     private static var loading: [String: Task<NSImage?, Never>] = [:]
     private static let session: URLSession = {

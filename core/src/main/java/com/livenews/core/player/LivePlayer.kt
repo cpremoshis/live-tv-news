@@ -1,11 +1,13 @@
-package com.livenews.tv.player
+package com.livenews.core.player
 
 import android.content.Context
 import android.util.Log
 import androidx.annotation.OptIn
+import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.common.MediaItem
+import androidx.media3.common.MediaMetadata
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
@@ -20,8 +22,8 @@ import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import androidx.media3.exoplayer.mediacodec.MediaCodecUtil
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
-import com.livenews.tv.BuildConfig
-import com.livenews.tv.data.Channel
+import com.livenews.core.BuildConfig
+import com.livenews.core.data.Channel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -45,12 +47,16 @@ sealed interface PlaybackStatus {
  * it waits (3s, 6s, 12s, 24s, then 30s) and starts again from the first URL.
  *
  * [tile] players (extra multi-view feeds) use smaller buffers to save memory.
+ *
+ * [phone] players behave like a phone media app: they pause for calls and other apps' audio
+ * (audio focus) and when headphones are unplugged.
  */
 @OptIn(UnstableApi::class)
 class LivePlayer(
     context: Context,
     private val scope: CoroutineScope,
     tile: Boolean = false,
+    phone: Boolean = false,
 ) {
 
     private val httpFactory = DefaultHttpDataSource.Factory()
@@ -84,6 +90,18 @@ class LivePlayer(
             }
         }
         .build()
+        .apply {
+            if (phone) {
+                setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(C.USAGE_MEDIA)
+                        .setContentType(C.AUDIO_CONTENT_TYPE_MOVIE)
+                        .build(),
+                    /* handleAudioFocus = */ !tile,
+                )
+                setHandleAudioBecomingNoisy(!tile)
+            }
+        }
 
     private val _status = MutableStateFlow<PlaybackStatus>(PlaybackStatus.Idle)
     val status: StateFlow<PlaybackStatus> = _status.asStateFlow()
@@ -91,6 +109,10 @@ class LivePlayer(
     /** The channel currently loaded into the player (may be a guide preview). */
     var channel: Channel? = null
         private set
+
+    private val _stillImage = MutableStateFlow<String?>(null)
+    /** Picture to show instead of video while an audio-only channel is loaded. */
+    val stillImage: StateFlow<String?> = _stillImage.asStateFlow()
 
     private var streamIndex = 0
     private var failedRounds = 0
@@ -171,7 +193,9 @@ class LivePlayer(
     fun play(ch: Channel, force: Boolean = false) {
         if (!force && ch.id == channel?.id &&
             (player.playbackState != Player.STATE_IDLE || resolveJob?.isActive == true)) return
+        stopped = false
         channel = ch
+        _stillImage.value = ch.stillImage
         streamIndex = 0
         failedRounds = 0
         startCurrent()
@@ -207,6 +231,21 @@ class LivePlayer(
     }
 
     private var audioEnabled = true
+    private var videoEnabled = true
+
+    /**
+     * Audio only: the video track is switched off (nothing is decoded) and the lowest-bitrate
+     * rendition is picked, which saves battery and most of the data on HLS channels whose
+     * renditions differ in video quality.
+     */
+    fun setVideoEnabled(enabled: Boolean) {
+        if (enabled == videoEnabled) return
+        videoEnabled = enabled
+        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+            .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, !enabled)
+            .setForceLowestBitrate(!enabled)
+            .build()
+    }
 
     /**
      * Mute by disabling the audio track rather than zeroing the volume, so a muted multi-view
@@ -260,18 +299,33 @@ class LivePlayer(
         player.setMediaItem(
             MediaItem.Builder()
                 .setUri(url)
-                .setMimeType(mimeTypeFor(url))
+                .setMimeType(mimeTypeFor(ch, url))
                 .setMediaId(ch.id)
+                .setMediaMetadata(
+                    MediaMetadata.Builder()
+                        .setTitle(ch.name)
+                        .setArtist(listOfNotNull(ch.country, ch.language).joinToString("  ·  "))
+                        .setStation(ch.name)
+                        .setArtworkUri((ch.logo ?: ch.stillImage)?.let(android.net.Uri::parse))
+                        .setIsPlayable(true)
+                        .build()
+                )
                 .build()
         )
         player.prepare()
         player.play()
     }
 
-    /** DASH for .mpd URLs; everything else is HLS (many HLS URLs lack a .m3u8 extension). */
-    private fun mimeTypeFor(url: String): String =
-        if (android.net.Uri.parse(url).path.orEmpty().endsWith(".mpd", ignoreCase = true)) MimeTypes.APPLICATION_MPD
-        else MimeTypes.APPLICATION_M3U8
+    /**
+     * Radio streams get no MIME type, so ExoPlayer plays them as a progressive stream and
+     * sniffs the format. DASH for .mpd URLs; everything else is HLS (many HLS URLs lack a
+     * .m3u8 extension).
+     */
+    private fun mimeTypeFor(ch: Channel, url: String): String? = when {
+        ch.audioOnly -> null
+        android.net.Uri.parse(url).path.orEmpty().endsWith(".mpd", ignoreCase = true) -> MimeTypes.APPLICATION_MPD
+        else -> MimeTypes.APPLICATION_M3U8
+    }
 
     private fun onStreamFailed() {
         val ch = channel ?: return

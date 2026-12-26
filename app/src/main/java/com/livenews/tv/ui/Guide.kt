@@ -45,7 +45,8 @@ import androidx.compose.ui.unit.sp
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
-import com.livenews.tv.data.Channel
+import com.livenews.core.data.Channel
+import com.livenews.core.data.GuideSection
 import kotlinx.coroutines.launch
 import java.util.Calendar
 

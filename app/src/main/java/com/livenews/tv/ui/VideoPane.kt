@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -22,14 +23,22 @@ import androidx.media3.ui.compose.SURFACE_TYPE_SURFACE_VIEW
 import androidx.media3.ui.compose.modifiers.resizeWithContentScale
 import androidx.media3.ui.compose.state.rememberPresentationState
 import androidx.tv.material3.Text
-import com.livenews.tv.player.PlaybackStatus
+import coil3.compose.AsyncImage
+import coil3.compose.LocalPlatformContext
+import coil3.request.ImageRequest
+import coil3.size.Size
+import com.livenews.core.player.PlaybackStatus
 
-/** The live video, letterboxed to its aspect ratio, with loading / retry status on top. */
+/**
+ * The live video, letterboxed to its aspect ratio, with loading / retry status on top.
+ * For an audio-only channel, [stillImage] is drawn over the (empty) video surface.
+ */
 @OptIn(UnstableApi::class)
 @Composable
 fun VideoPane(
     player: Player,
     status: PlaybackStatus,
+    stillImage: String?,
     compact: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -45,6 +54,19 @@ fun VideoPane(
         )
         if (presentation.coverSurface) {
             Box(Modifier.fillMaxSize().background(Color.Black))
+        }
+        if (stillImage != null) {
+            // Decoded at full size (the artwork is 1920x1080), so it stays sharp when the pane
+            // grows from the guide preview to full screen.
+            val context = LocalPlatformContext.current
+            AsyncImage(
+                model = remember(stillImage) {
+                    ImageRequest.Builder(context).data(stillImage).size(Size.ORIGINAL).build()
+                },
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.fillMaxSize(),
+            )
         }
         when (status) {
             // Compact panes (guide preview, multi-view tiles) get a static label: no per-frame

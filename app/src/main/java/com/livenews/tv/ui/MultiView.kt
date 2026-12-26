@@ -50,8 +50,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
-import com.livenews.tv.data.Channel
-import com.livenews.tv.player.LivePlayer
+import com.livenews.core.data.Channel
+import com.livenews.core.player.LivePlayer
 import kotlinx.coroutines.launch
 
 // ---- Layout ---------------------------------------------------------------------------------
@@ -88,7 +88,8 @@ fun Modifier.tileAt(layout: MultiLayout, index: Int): Modifier {
 @Composable
 fun TileVideo(player: LivePlayer, modifier: Modifier) {
     val status by player.status.collectAsStateWithLifecycle()
-    VideoPane(player = player.player, status = status, compact = true, modifier = modifier)
+    val stillImage by player.stillImage.collectAsStateWithLifecycle()
+    VideoPane(player = player.player, status = status, stillImage = stillImage, compact = true, modifier = modifier)
 }
 
 /**

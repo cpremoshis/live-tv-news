@@ -20,8 +20,15 @@ struct Channel: Decodable, Identifiable, Equatable {
     let country: String?
     let language: String?
     let logo: String?
+    /// Radio: the streams are plain audio (e.g. Icecast MP3), not HLS.
+    let audioOnly: Bool?
+    /// 16:9 image shown in place of video for an audio-only channel.
+    let artwork: String?
     /// Stream URLs in priority order; later entries are backups.
     let streams: [String]
+
+    /// The picture to show instead of video, or nil for a normal TV channel.
+    var stillImage: String? { audioOnly == true ? artwork : nil }
 
     /// The streams AVPlayer can open: everything but DASH (.mpd).
     var playableStreams: [String] {

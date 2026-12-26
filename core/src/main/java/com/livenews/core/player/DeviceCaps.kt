@@ -1,4 +1,4 @@
-package com.livenews.tv.player
+package com.livenews.core.player
 
 import android.media.MediaCodecList
 import android.os.Build

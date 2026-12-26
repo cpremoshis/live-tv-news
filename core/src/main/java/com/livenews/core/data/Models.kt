@@ -1,4 +1,4 @@
-package com.livenews.tv.data
+package com.livenews.core.data
 
 import kotlinx.serialization.Serializable
 
@@ -30,6 +30,13 @@ data class Channel(
     val logo: String? = null,
     /** "official" = broadcaster's own CDN, "fast-partner" = third-party FAST distributor feed. */
     val source: String? = null,
-    /** HLS URLs in priority order; later entries are backups. */
+    /** Radio: the streams are plain audio (e.g. Icecast MP3), not HLS or DASH. */
+    val audioOnly: Boolean = false,
+    /** 16:9 image shown in place of video for an audio-only channel. */
+    val artwork: String? = null,
+    /** HLS URLs in priority order (audio URLs if [audioOnly]); later entries are backups. */
     val streams: List<String>,
-)
+) {
+    /** The picture to show instead of video, or null for a normal TV channel. */
+    val stillImage: String? get() = artwork?.takeIf { audioOnly }
+}

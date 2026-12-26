@@ -1,4 +1,4 @@
-package com.livenews.tv.data
+package com.livenews.core.data
 
 import android.content.Context
 import android.util.Log

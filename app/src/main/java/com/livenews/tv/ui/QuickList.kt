@@ -52,8 +52,8 @@ import kotlinx.coroutines.launch
 @Composable
 fun QuickList(
     state: UiState,
-    onSelect: (com.livenews.tv.data.Channel) -> Unit,
-    onToggleFavorite: (com.livenews.tv.data.Channel) -> Unit,
+    onSelect: (com.livenews.core.data.Channel) -> Unit,
+    onToggleFavorite: (com.livenews.core.data.Channel) -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -211,7 +211,7 @@ private sealed interface QuickItem {
         override val key get() = "h:$id"
     }
 
-    data class Row(val channel: com.livenews.tv.data.Channel, val sectionId: String) : QuickItem {
+    data class Row(val channel: com.livenews.core.data.Channel, val sectionId: String) : QuickItem {
         override val key get() = "r:$sectionId:${channel.id}"
     }
 }

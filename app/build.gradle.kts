@@ -16,15 +16,6 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
-
-        // URL of the hosted channel list (JSON), read at each launch: lineup/channels.json on this
-        // repo's main branch, so pushing it updates installed apps. Logos load from the URLs in it.
-        // Nothing is bundled: the app needs this (or its last downloaded copy) to show channels.
-        buildConfigField(
-            "String",
-            "CHANNEL_LIST_URL",
-            "\"https://raw.githubusercontent.com/cpremoshis/live-tv-news/main/lineup/channels.json\"",
-        )
     }
 
     buildTypes {
@@ -55,6 +46,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":core"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

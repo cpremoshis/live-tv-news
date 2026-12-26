@@ -15,4 +15,6 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "LiveNewsTV"
-include(":app")
+include(":app")   // Android TV
+include(":core")  // shared: channel list, settings, player
+include(":phone") // Android phone
