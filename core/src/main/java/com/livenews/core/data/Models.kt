@@ -34,6 +34,8 @@ data class Channel(
     val audioOnly: Boolean = false,
     /** 16:9 image shown in place of video for an audio-only channel. */
     val artwork: String? = null,
+    /** Sent as the Referer header with every stream request, for CDNs that refuse requests without it. */
+    val referer: String? = null,
     /** HLS URLs in priority order (audio URLs if [audioOnly]); later entries are backups. */
     val streams: List<String>,
 ) {

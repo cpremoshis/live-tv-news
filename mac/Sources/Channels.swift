@@ -24,6 +24,8 @@ struct Channel: Decodable, Identifiable, Equatable {
     let audioOnly: Bool?
     /// 16:9 image shown in place of video for an audio-only channel.
     let artwork: String?
+    /// Sent as the Referer header with every stream request, for CDNs that refuse requests without it.
+    let referer: String?
     /// Stream URLs in priority order; later entries are backups.
     let streams: [String]
 

@@ -296,6 +296,8 @@ class LivePlayer(
     }
 
     private fun load(ch: Channel, url: String) {
+        // Replaces the previous channel's headers; read by each request as it opens.
+        httpFactory.setDefaultRequestProperties(ch.referer?.let { mapOf("Referer" to it) }.orEmpty())
         player.setMediaItem(
             MediaItem.Builder()
                 .setUri(url)

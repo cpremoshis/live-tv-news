@@ -69,15 +69,18 @@ final class LivePlayer: Identifiable {
             do {
                 let url = try await StreamResolver.resolve(stream)
                 if Task.isCancelled { return }
-                open(url)
+                open(url, referer: ch.referer)
             } catch {
                 if !Task.isCancelled { streamFailed("couldn't resolve: \(error)") }
             }
         }
     }
 
-    private func open(_ url: URL) {
-        let asset = AVURLAsset(url: url, options: [AVURLAssetHTTPUserAgentKey: Self.userAgent])
+    private func open(_ url: URL, referer: String?) {
+        var options: [String: Any] = [AVURLAssetHTTPUserAgentKey: Self.userAgent]
+        // Not in the public headers, but AVFoundation has long honored it for HLS playlists and segments.
+        if let referer { options["AVURLAssetHTTPHeaderFieldsKey"] = ["Referer": referer] }
+        let asset = AVURLAsset(url: url, options: options)
         let item = AVPlayerItem(asset: asset)
         item.preferredMaximumResolution = maxResolution
         player.replaceCurrentItem(with: item)
