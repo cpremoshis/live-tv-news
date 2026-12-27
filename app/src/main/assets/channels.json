@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "categories": [
     {
       "id": "africa",
@@ -147,8 +147,22 @@
       ]
     },
     {
-      "id": "canal-once",
+      "id": "canal-caribe",
       "number": 203,
+      "name": "Canal Caribe",
+      "category": "americas",
+      "country": "Cuba",
+      "language": "Spanish",
+      "logo": "https://raw.githubusercontent.com/cpremoshis/live-tv-news/main/lineup/logos/canal-caribe.png",
+      "source": "official",
+      "referer": "https://teveo.cu/",
+      "streams": [
+        "https://cdn.teveo.cu/live/video/A36pWmuWvZBQskuZ/ngrp:CKZ3s6Wuv4gDjndG.stream/playlist.m3u8"
+      ]
+    },
+    {
+      "id": "canal-once",
+      "number": 204,
       "name": "Canal Once",
       "category": "americas",
       "country": "Mexico",
@@ -161,7 +175,7 @@
     },
     {
       "id": "cbc-news",
-      "number": 204,
+      "number": 205,
       "name": "CBC News",
       "category": "americas",
       "country": "Canada",
@@ -175,7 +189,7 @@
     },
     {
       "id": "cbs-news-247",
-      "number": 205,
+      "number": 206,
       "name": "CBS News 24/7",
       "category": "americas",
       "country": "United States",
@@ -188,7 +202,7 @@
     },
     {
       "id": "global-news",
-      "number": 206,
+      "number": 207,
       "name": "Global News",
       "category": "americas",
       "country": "Canada",
@@ -201,7 +215,7 @@
     },
     {
       "id": "latina-noticias",
-      "number": 207,
+      "number": 208,
       "name": "Latina Noticias",
       "category": "americas",
       "country": "Peru",
@@ -215,7 +229,7 @@
     },
     {
       "id": "nbc-news-now",
-      "number": 208,
+      "number": 209,
       "name": "NBC News NOW",
       "category": "americas",
       "country": "United States",
@@ -229,7 +243,7 @@
     },
     {
       "id": "ntn24",
-      "number": 209,
+      "number": 210,
       "name": "NTN24",
       "category": "americas",
       "country": "Colombia",
@@ -242,7 +256,7 @@
     },
     {
       "id": "red-plus",
-      "number": 210,
+      "number": 211,
       "name": "Red+",
       "category": "americas",
       "country": "Colombia",
@@ -255,7 +269,7 @@
     },
     {
       "id": "rpp-tv",
-      "number": 211,
+      "number": 212,
       "name": "RPP TV",
       "category": "americas",
       "country": "Peru",
@@ -268,7 +282,7 @@
     },
     {
       "id": "t13",
-      "number": 212,
+      "number": 213,
       "name": "T13",
       "category": "americas",
       "country": "Chile",
@@ -281,7 +295,7 @@
     },
     {
       "id": "telesur-es",
-      "number": 213,
+      "number": 214,
       "name": "teleSUR",
       "category": "americas",
       "country": "Venezuela",
@@ -294,7 +308,7 @@
     },
     {
       "id": "telesur-en",
-      "number": 214,
+      "number": 215,
       "name": "teleSUR English",
       "category": "americas",
       "country": "Venezuela",
@@ -307,7 +321,7 @@
     },
     {
       "id": "tv-brasil",
-      "number": 215,
+      "number": 216,
       "name": "TV Brasil",
       "category": "americas",
       "country": "Brazil",
@@ -320,7 +334,7 @@
     },
     {
       "id": "tv-marti",
-      "number": 216,
+      "number": 217,
       "name": "TV Martí",
       "category": "americas",
       "country": "United States",
@@ -333,7 +347,7 @@
     },
     {
       "id": "voa-persian",
-      "number": 217,
+      "number": 218,
       "name": "VOA Persian",
       "category": "americas",
       "country": "United States",
