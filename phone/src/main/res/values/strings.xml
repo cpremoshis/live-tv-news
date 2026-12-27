@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Live News</string>
+    <!-- Shown by the launcher when a pinned channel is tapped after it left the lineup. -->
+    <string name="shortcut_disabled">This channel is no longer available</string>
 </resources>

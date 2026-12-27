@@ -19,6 +19,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -52,6 +54,7 @@ class LiveSession(private val app: Application) {
     private val repo = ChannelRepository(app, BuildConfig.CHANNEL_LIST_URL)
     private val prefs = UserPrefs(app)
     val player = LivePlayer(app, scope, phone = true)
+    private val shortcuts = ChannelShortcuts(app)
 
     private val _state = MutableStateFlow(SessionState())
     val state: StateFlow<SessionState> = _state.asStateFlow()
@@ -59,6 +62,10 @@ class LiveSession(private val app: Application) {
     /** No screen is showing the video (app in the background with no PiP window, or screen off). */
     private var inBackground = false
     private var loadJob: Job? = null
+    private var shortcutJob: Job? = null
+    private var recentJob: Job? = null
+    /** Asked for (by a shortcut) before the lineup had loaded. */
+    private var pendingChannelId: String? = null
 
     init {
         load()
@@ -84,7 +91,10 @@ class LiveSession(private val app: Application) {
             val favorites = prefs.favorites.first()
             val videoOff = prefs.videoOff.first()
             val lastId = prefs.lastChannelId.first()
-            val start = lineup.channels.firstOrNull { it.id == lastId } ?: lineup.channels.first()
+            val start = lineup.channels.firstOrNull { it.id == pendingChannelId }
+                ?: lineup.channels.firstOrNull { it.id == lastId }
+                ?: lineup.channels.first()
+            pendingChannelId = null
             _state.update {
                 it.copy(
                     loading = false,
@@ -98,6 +108,14 @@ class LiveSession(private val app: Application) {
             }
             applyVideo()
             tune(start)
+            // Also on every start, so shortcuts pick up lineup changes (names, logos, removals).
+            launch {
+                prefs.recentChannels.distinctUntilChanged().collect { ids ->
+                    val byId = lineup.channels.associateBy { it.id }
+                    shortcutJob?.cancel()
+                    shortcutJob = scope.launch { shortcuts.update(ids.mapNotNull(byId::get), lineup.channels) }
+                }
+            }
             prefs.favorites.collect { favs ->
                 _state.update { it.copy(favorites = favs, sections = buildSections(lineup, favs)) }
             }
@@ -108,6 +126,26 @@ class LiveSession(private val app: Application) {
         player.play(ch)
         _state.update { it.copy(current = ch) }
         scope.launch { prefs.setLastChannel(ch.id) }
+        // Counts as watched once it has stayed on a while, so flicking past doesn't.
+        recentJob?.cancel()
+        recentJob = scope.launch {
+            delay(RECENT_AFTER_MS)
+            prefs.addRecent(ch.id, keep = RECENT_KEEP)
+        }
+    }
+
+    /** Ask the launcher to add [ch] to the home screen. */
+    suspend fun pinToHome(ch: Channel): ChannelShortcuts.PinResult = shortcuts.requestPin(ch)
+
+    /** Opened from a channel shortcut. An unknown channel (no longer in the lineup) is ignored. */
+    fun openFromShortcut(channelId: String) {
+        shortcuts.reportUsed(channelId)
+        val s = _state.value
+        if (s.channels.isEmpty()) {
+            pendingChannelId = channelId
+            return
+        }
+        s.channels.firstOrNull { it.id == channelId }?.let(::tune)
     }
 
     /** Move [delta] channels through the lineup (wrapping): +1 = next, -1 = previous. */
@@ -161,5 +199,8 @@ class LiveSession(private val app: Application) {
     private companion object {
         const val TAG = "LiveSession"
         const val MAX_TILES = 4
+        const val RECENT_AFTER_MS = 10_000L
+        /** A few spare, in case recent channels leave the lineup. */
+        const val RECENT_KEEP = 6
     }
 }

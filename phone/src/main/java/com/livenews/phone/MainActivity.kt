@@ -2,6 +2,7 @@ package com.livenews.phone
 
 import android.app.PictureInPictureParams
 import android.content.ComponentName
+import android.content.Intent
 import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
@@ -57,6 +58,7 @@ class MainActivity : ComponentActivity(), ScreenActions {
         super.onCreate(savedInstanceState)
         rotation = RotationController(this)
         inPip = isInPictureInPictureMode
+        if (savedInstanceState == null) openShortcut(intent)
         // Connecting a controller starts the media service while the app is in the foreground,
         // so it can keep playing (with its notification) once the app goes to the background.
         controller = MediaController.Builder(this, SessionToken(this, ComponentName(this, PlaybackService::class.java)))
@@ -87,6 +89,19 @@ class MainActivity : ComponentActivity(), ScreenActions {
                 PhoneScreen(vm, landscape, inPip, this@MainActivity)
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        openShortcut(intent)
+    }
+
+    /** A channel shortcut names the channel to open. Reopening from Recents doesn't repeat it. */
+    private fun openShortcut(intent: Intent?) {
+        if (intent == null || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        val id = intent.getStringExtra(ChannelShortcuts.EXTRA_CHANNEL_ID) ?: return
+        intent.removeExtra(ChannelShortcuts.EXTRA_CHANNEL_ID)
+        vm.openFromShortcut(id)
     }
 
     // ---- ScreenActions ----------------------------------------------------------------------

@@ -13,7 +13,7 @@ private val Context.dataStore by preferencesDataStore(name = "user_prefs")
 
 /**
  * Small persisted user state: last watched channel, favorites, last multi-view set and (phone)
- * whether video is switched off.
+ * whether video is switched off and the recently watched channels.
  */
 class UserPrefs(context: Context) {
     private val store = context.applicationContext.dataStore
@@ -28,6 +28,19 @@ class UserPrefs(context: Context) {
 
     /** Phone: audio only. Stays on across channel changes and restarts until switched back. */
     val videoOff: Flow<Boolean> = store.data.map { it[VIDEO_OFF] ?: false }
+
+    /** Phone: recently watched channel ids, most recent first. */
+    val recentChannels: Flow<List<String>> = store.data.map { prefs ->
+        prefs[RECENT]?.split(',')?.filter { it.isNotBlank() } ?: emptyList()
+    }
+
+    /** Move [id] to the front of the recent channels, keeping the [keep] most recent. */
+    suspend fun addRecent(id: String, keep: Int) {
+        store.edit { prefs ->
+            val old = prefs[RECENT]?.split(',')?.filter { it.isNotBlank() } ?: emptyList()
+            prefs[RECENT] = (listOf(id) + (old - id)).take(keep).joinToString(",")
+        }
+    }
 
     suspend fun setVideoOff(off: Boolean) {
         store.edit { it[VIDEO_OFF] = off }
@@ -53,5 +66,6 @@ class UserPrefs(context: Context) {
         val FAVORITES = stringSetPreferencesKey("favorites")
         val MULTI_VIEW = stringPreferencesKey("multi_view")
         val VIDEO_OFF = booleanPreferencesKey("video_off")
+        val RECENT = stringPreferencesKey("recent_channels")
     }
 }

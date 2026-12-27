@@ -4,6 +4,11 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.AnchoredDraggableState
+import androidx.compose.foundation.gestures.DraggableAnchors
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.anchoredDraggable
+import androidx.compose.foundation.gestures.animateTo
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,13 +32,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -59,7 +77,8 @@ private sealed interface GuideItem {
  * header per section. Tapping a tab scrolls to its section; the highlighted tab follows the list.
  *
  * Tap a row for [onSelect]. Long-press toggles a favorite, unless [picks] is given (the
- * multi-view picker), where rows show their tile number instead.
+ * multi-view picker), where rows show their tile number instead. With [onSwipeActions], swiping
+ * a row left reveals Favorite and Pin (to the home screen) buttons.
  */
 @Composable
 fun ChannelGuide(
@@ -68,6 +87,7 @@ fun ChannelGuide(
     onLongPress: ((Channel) -> Unit)?,
     modifier: Modifier = Modifier,
     picks: List<String>? = null,
+    onSwipeActions: SwipeActions? = null,
     contentPadding: PaddingValues = PaddingValues(),
     scrollToCurrent: Boolean = true,
 ) {
@@ -105,7 +125,7 @@ fun ChannelGuide(
             active = activeSection,
             onPick = { id -> headerIndex[id]?.let { scope.launch { listState.animateScrollToItem(it) } } },
         )
-        GuideList(items, listState, state, picks, onSelect, onLongPress, contentPadding)
+        GuideList(items, listState, state, picks, onSelect, onLongPress, onSwipeActions, contentPadding)
     }
 }
 
@@ -150,9 +170,15 @@ private fun GuideList(
     picks: List<String>?,
     onSelect: (Channel) -> Unit,
     onLongPress: ((Channel) -> Unit)?,
+    swipeActions: SwipeActions?,
     contentPadding: PaddingValues,
 ) {
     val haptics = LocalHapticFeedback.current
+    // At most one row is swiped open; scrolling or tapping any row closes it.
+    var openKey by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(listState.isScrollInProgress) {
+        if (listState.isScrollInProgress) openKey = null
+    }
     LazyColumn(state = listState, contentPadding = contentPadding) {
         items.forEach { item ->
             when (item) {
@@ -171,25 +197,142 @@ private fun GuideList(
                 }
                 is GuideItem.Row -> item(key = item.key) {
                     val ch = item.channel
-                    ChannelRow(
-                        channel = ch,
-                        location = state.location(ch),
-                        playing = picks == null && ch.id == state.current?.id,
-                        favorite = ch.id in state.favorites,
-                        pick = picks?.let { p -> p.indexOf(ch.id).takeIf { it >= 0 }?.plus(1) ?: 0 },
-                        modifier = Modifier.combinedClickable(
-                            onClick = { onSelect(ch) },
-                            onLongClick = onLongPress?.let { action ->
-                                {
-                                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                    action(ch)
-                                }
+                    val row = @Composable { modifier: Modifier ->
+                        ChannelRow(
+                            channel = ch,
+                            location = state.location(ch),
+                            playing = picks == null && ch.id == state.current?.id,
+                            favorite = ch.id in state.favorites,
+                            pick = picks?.let { p -> p.indexOf(ch.id).takeIf { it >= 0 }?.plus(1) ?: 0 },
+                            modifier = modifier.combinedClickable(
+                                onClick = { if (openKey != null) openKey = null else onSelect(ch) },
+                                onLongClick = onLongPress?.let { action ->
+                                    {
+                                        openKey = null
+                                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        action(ch)
+                                    }
+                                },
+                            ),
+                        )
+                    }
+                    if (swipeActions == null || picks != null) {
+                        row(Modifier)
+                    } else {
+                        SwipeRow(
+                            open = openKey == item.key,
+                            onOpenChange = { open ->
+                                if (open) openKey = item.key else if (openKey == item.key) openKey = null
                             },
-                        ),
-                    )
+                            favorite = ch.id in state.favorites,
+                            onFavorite = {
+                                openKey = null
+                                swipeActions.onFavorite(ch)
+                            },
+                            onPin = {
+                                openKey = null
+                                swipeActions.onPin(ch)
+                            },
+                            content = row,
+                        )
+                    }
                 }
             }
         }
+    }
+}
+
+/** What the buttons behind a swiped guide row do. */
+class SwipeActions(val onFavorite: (Channel) -> Unit, val onPin: (Channel) -> Unit)
+
+private enum class RowSwipe { Closed, Open }
+
+private val ROW_HEIGHT = 64.dp
+private val ACTION_WIDTH = 80.dp
+
+/**
+ * A guide row that slides left to reveal Favorite and Pin buttons behind it. The drag is read on
+ * the outer box, which stays put, and the row only moves by its layer, so dragging doesn't
+ * relayout.
+ */
+@Composable
+private fun SwipeRow(
+    open: Boolean,
+    onOpenChange: (Boolean) -> Unit,
+    favorite: Boolean,
+    onFavorite: () -> Unit,
+    onPin: () -> Unit,
+    content: @Composable (Modifier) -> Unit,
+) {
+    val density = LocalDensity.current
+    val swipe = remember(density) {
+        AnchoredDraggableState(
+            initialValue = RowSwipe.Closed,
+            anchors = DraggableAnchors {
+                RowSwipe.Closed at 0f
+                RowSwipe.Open at -with(density) { (ACTION_WIDTH * 2).toPx() }
+            },
+        )
+    }
+    LaunchedEffect(swipe.settledValue) { onOpenChange(swipe.settledValue == RowSwipe.Open) }
+    // Closed from outside: another row opened, the list scrolled or a row was tapped.
+    LaunchedEffect(open) {
+        if (!open && swipe.settledValue == RowSwipe.Open) swipe.animateTo(RowSwipe.Closed)
+    }
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(ROW_HEIGHT)
+            .clipToBounds()
+            .anchoredDraggable(swipe, Orientation.Horizontal)
+    ) {
+        Row(Modifier.align(Alignment.CenterEnd)) {
+            SwipeButton(
+                icon = if (favorite) AppIcons.Star else AppIcons.StarOutline,
+                label = if (favorite) "Unfavorite" else "Favorite",
+                color = Palette.ActionDeep,
+                onClick = onFavorite,
+            )
+            SwipeButton(AppIcons.PushPin, "Pin", Palette.Action, onPin)
+        }
+        val favoriteLabel = if (favorite) "Remove from Favorites" else "Add to Favorites"
+        content(
+            Modifier
+                .graphicsLayer { translationX = swipe.offset.takeUnless { it.isNaN() } ?: 0f }
+                .semantics {
+                    customActions = listOf(
+                        CustomAccessibilityAction(favoriteLabel) { onFavorite(); true },
+                        CustomAccessibilityAction("Pin to home screen") { onPin(); true },
+                    )
+                }
+        )
+    }
+}
+
+@Composable
+private fun SwipeButton(icon: ImageVector, label: String, color: Color, onClick: () -> Unit) {
+    Column(
+        Modifier
+            .width(ACTION_WIDTH)
+            .height(ROW_HEIGHT)
+            .background(color)
+            .clickable(onClick = onClick),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+    ) {
+        Icon(icon, null, tint = Color.White, modifier = Modifier.size(22.dp))
+        Text(
+            label,
+            color = Color.White,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            // Without font padding the label's box is just the letters, so the pair centers truly.
+            style = TextStyle(
+                platformStyle = PlatformTextStyle(includeFontPadding = false),
+                lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.Both),
+            ),
+        )
     }
 }
 
@@ -206,7 +349,7 @@ private fun ChannelRow(
     Row(
         modifier
             .fillMaxWidth()
-            .height(64.dp)
+            .height(ROW_HEIGHT)
             .background(if (playing) Palette.Block else Palette.Background)
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,

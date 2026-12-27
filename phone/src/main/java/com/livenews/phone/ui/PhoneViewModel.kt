@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.livenews.core.data.Channel
 import com.livenews.core.player.LivePlayer
+import com.livenews.phone.ChannelShortcuts
 import com.livenews.phone.liveSession
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -93,6 +94,17 @@ class PhoneViewModel(app: Application) : AndroidViewModel(app) {
         flash(if (adding) "Added ${ch.name} to Favorites" else "Removed ${ch.name} from Favorites")
     }
 
+    /** Swiped guide row: ask the launcher to put the channel on the home screen. */
+    fun pinToHome(ch: Channel) {
+        viewModelScope.launch {
+            when (session.pinToHome(ch)) {
+                ChannelShortcuts.PinResult.Requested -> Unit // the launcher shows its own dialog
+                ChannelShortcuts.PinResult.AlreadyPinned -> flash("${ch.name} is already on the home screen")
+                ChannelShortcuts.PinResult.Unsupported -> flash("This home screen doesn't support pinning")
+            }
+        }
+    }
+
     // ---- Panels -----------------------------------------------------------------------------
 
     fun openChannels() {
@@ -108,6 +120,18 @@ class PhoneViewModel(app: Application) : AndroidViewModel(app) {
     fun select(ch: Channel) {
         _screen.update { it.copy(panel = Panel.None) }
         session.tune(ch)
+    }
+
+    /** Opened from a channel shortcut (app icon menu or home screen): that channel, on its own. */
+    fun openFromShortcut(channelId: String) {
+        val multi = _screen.value.multi
+        if (multi != null) {
+            multi.players.forEach { it?.release() }
+            session.player.clearMaxVideoSize()
+            session.player.setAudioEnabled(true)
+        }
+        _screen.update { it.copy(multi = null, panel = Panel.None) }
+        session.openFromShortcut(channelId)
     }
 
     // ---- Multi-view -------------------------------------------------------------------------

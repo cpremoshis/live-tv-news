@@ -118,13 +118,6 @@ private fun PortraitScreen(vm: PhoneViewModel, state: SessionState, actions: Scr
             verticalAlignment = Alignment.CenterVertically,
         ) {
             NowPlaying(current, state, Modifier.weight(1f))
-            val favorite = current.id in state.favorites
-            IconAction(
-                if (favorite) AppIcons.Star else AppIcons.StarOutline,
-                if (favorite) "Remove from Favorites" else "Add to Favorites",
-                onClick = { vm.toggleFavorite(current) },
-                tint = if (favorite) Palette.Star else Palette.Text,
-            )
             VideoToggle(state.videoOff, enabled = !current.audioOnly, onClick = vm::toggleVideo)
             IconAction(AppIcons.MultiView, "Multi-view", onClick = {
                 if (vm.canOpenMulti()) {
@@ -138,6 +131,7 @@ private fun PortraitScreen(vm: PhoneViewModel, state: SessionState, actions: Scr
             state = state,
             onSelect = vm::select,
             onLongPress = vm::toggleFavorite,
+            onSwipeActions = SwipeActions(onFavorite = vm::toggleFavorite, onPin = vm::pinToHome),
             modifier = Modifier.weight(1f),
             contentPadding = WindowInsets.navigationBars.asPaddingValues(),
         )
@@ -243,7 +237,9 @@ private fun BoxScope.Panels(vm: PhoneViewModel, state: SessionState, screen: Scr
         modifier = Modifier.align(Alignment.CenterStart),
     ) {
         SidePanel(title = "Channels", onClose = vm::closePanel, start = true) {
-            ChannelGuide(state = state, onSelect = vm::select, onLongPress = vm::toggleFavorite)
+            ChannelGuide(state = state, onSelect = vm::select, onLongPress = vm::toggleFavorite,
+                onSwipeActions = SwipeActions(onFavorite = vm::toggleFavorite, onPin = vm::pinToHome),
+            )
         }
     }
     AnimatedVisibility(

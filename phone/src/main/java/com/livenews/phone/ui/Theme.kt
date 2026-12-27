@@ -18,6 +18,9 @@ object Palette {
     val LogoTile = Color(0xFFF2F4F7)
     val Hint = Color(0xFF6E7787)
     val Star = Color(0xFFFFC94D)
+    /** Swipe actions on guide rows: Pin, and Favorite in a deeper shade beside it. */
+    val Action = Color(0xFF2F6BDB)
+    val ActionDeep = Color(0xFF24519F)
 }
 
 @Composable
