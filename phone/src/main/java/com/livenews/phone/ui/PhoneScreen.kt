@@ -156,11 +156,7 @@ private fun NowPlaying(channel: Channel, state: SessionState, modifier: Modifier
             )
             LiveBadge()
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            BroadcastIcon(Palette.TextDim, size = 12.dp)
-            Spacer(Modifier.width(5.dp))
-            Text(state.location(channel), color = Palette.TextDim, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
+        PlaceAndLanguage(state.place(channel), channel.language)
     }
 }
 

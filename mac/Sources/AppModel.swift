@@ -113,7 +113,7 @@ final class AppModel {
         ch.language.map { "\(place(ch))  ·  \($0)" } ?? place(ch)
     }
 
-    /// Just the country (or category), for the guide rows, which show the language separately.
+    /// Just the country (or category), for places that show the language with its own icon.
     func place(_ ch: Channel) -> String {
         ch.country ?? categories.first { $0.id == ch.category }?.name ?? ch.category
     }
@@ -243,8 +243,11 @@ final class AppModel {
         previewTask = after(0.5) { $0.main.play(ch) }
     }
 
-    /// The mouse is over a row. Ignored when it was the list that moved, not the mouse.
+    /// The mouse is over a row in the channel list or multi-view picker. Ignored when it was the
+    /// list that moved, not the mouse. Ignored in the guide, where highlighting a channel starts
+    /// its preview: there it takes a click or the arrow keys.
     func hover(_ id: String) {
+        guard mode != .guide else { return }
         let point = NSEvent.mouseLocation
         guard point != hoverPoint else { return }
         hoverPoint = point

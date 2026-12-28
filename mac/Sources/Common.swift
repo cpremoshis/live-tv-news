@@ -164,7 +164,7 @@ struct SectionHeader: View {
 }
 
 /// The scrolling list behind the guide, the channel list and the picker. Follows the model's
-/// keyboard highlight, and moves the highlight with the mouse.
+/// keyboard highlight; outside the guide, the mouse moves the highlight too.
 struct ChannelRows<Row: View>: View {
     let model: AppModel
     var headerInset: CGFloat = 10
@@ -210,3 +210,8 @@ struct ChannelRows<Row: View>: View {
         proxy.scrollTo(request.itemID, anchor: anchor)
     }
 }
+
+/// Shown beside a channel's language. The translate symbol arrived in macOS 14.4.
+let languageSymbol: String = {
+    if #available(macOS 14.4, *) { "translate" } else { "character.bubble" }
+}()

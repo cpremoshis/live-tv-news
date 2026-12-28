@@ -73,7 +73,7 @@ data class UiState(
      */
     fun location(ch: Channel): String = ch.locationLabel(categoryName(ch))
 
-    /** Just the country (or category), for the guide rows, which show the language separately. */
+    /** Just the country (or category), for places that show the language with its own icon. */
     fun place(ch: Channel): String = ch.placeLabel(categoryName(ch))
 }
 

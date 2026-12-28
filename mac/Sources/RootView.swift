@@ -158,7 +158,12 @@ struct InfoBanner: View {
                 }
                 HStack(spacing: 6) {
                     Image(systemName: "antenna.radiowaves.left.and.right").font(.system(size: 12))
-                    Text(model.location(channel)).font(.system(size: 14))
+                    Text(model.place(channel)).font(.system(size: 14))
+                    if let language = channel.language {
+                        Text("·").font(.system(size: 14))
+                        Image(systemName: languageSymbol).font(.system(size: 12))
+                        Text(language).font(.system(size: 14))
+                    }
                 }
                 .foregroundStyle(Palette.textDim)
                 HStack(spacing: 22) {

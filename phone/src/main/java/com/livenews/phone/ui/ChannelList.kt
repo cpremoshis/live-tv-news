@@ -376,24 +376,7 @@ private fun ChannelRow(
                 )
                 if (favorite) Icon(AppIcons.Star, null, tint = Palette.Star, modifier = Modifier.size(14.dp))
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                BroadcastIcon(Palette.TextDim, size = 12.dp)
-                Spacer(Modifier.width(5.dp))
-                Text(
-                    place,
-                    color = Palette.TextDim,
-                    fontSize = 13.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false),
-                )
-                channel.language?.let { language ->
-                    Text("  ·  ", color = Palette.TextDim, fontSize = 13.sp, maxLines = 1)
-                    Icon(AppIcons.Translate, null, tint = Palette.TextDim, modifier = Modifier.size(13.dp))
-                    Spacer(Modifier.width(5.dp))
-                    Text(language, color = Palette.TextDim, fontSize = 13.sp, maxLines = 1)
-                }
-            }
+            PlaceAndLanguage(place, channel.language)
         }
         when {
             pick != null -> PickBadge(pick.takeIf { it > 0 }, Modifier.padding(start = 8.dp))

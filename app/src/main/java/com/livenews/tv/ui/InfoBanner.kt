@@ -25,7 +25,7 @@ import com.livenews.core.data.Channel
 fun InfoBanner(
     channel: Channel,
     logo: String?,
-    location: String,
+    place: String,
     isFavorite: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -54,7 +54,13 @@ fun InfoBanner(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 BroadcastIcon(color = Palette.TextDim, size = 15.dp, modifier = Modifier.offset(y = (-2).dp))
                 Spacer(Modifier.width(6.dp))
-                Text(location, color = Palette.TextDim, fontSize = 14.sp)
+                Text(place, color = Palette.TextDim, fontSize = 14.sp)
+                channel.language?.let { language ->
+                    Text("  ·  ", color = Palette.TextDim, fontSize = 14.sp)
+                    LanguageIcon(color = Palette.TextDim, size = 15.dp)
+                    Spacer(Modifier.width(6.dp))
+                    Text(language, color = Palette.TextDim, fontSize = 14.sp)
+                }
             }
             Row(
                 Modifier.padding(top = 2.dp),

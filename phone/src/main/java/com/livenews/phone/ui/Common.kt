@@ -9,9 +9,12 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -33,6 +36,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -162,6 +166,29 @@ fun BroadcastIcon(color: Color, modifier: Modifier = Modifier, size: Dp = 12.dp)
             val style = Stroke(width = stroke, cap = StrokeCap.Round)
             drawArc(color, 140f, 80f, false, topLeft, arcSize, style = style)
             drawArc(color, -40f, 80f, false, topLeft, arcSize, style = style)
+        }
+    }
+}
+
+/** Where a channel is from and its language, each with its icon. A long place name is cut short. */
+@Composable
+fun PlaceAndLanguage(place: String, language: String?) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        BroadcastIcon(Palette.TextDim, size = 12.dp)
+        Spacer(Modifier.width(5.dp))
+        Text(
+            place,
+            color = Palette.TextDim,
+            fontSize = 13.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f, fill = false),
+        )
+        language?.let {
+            Text("  ·  ", color = Palette.TextDim, fontSize = 13.sp, maxLines = 1)
+            Icon(AppIcons.Translate, null, tint = Palette.TextDim, modifier = Modifier.size(13.dp))
+            Spacer(Modifier.width(5.dp))
+            Text(it, color = Palette.TextDim, fontSize = 13.sp, maxLines = 1)
         }
     }
 }

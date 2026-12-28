@@ -152,11 +152,6 @@ private struct GuideRow: View {
     let playing: Bool
     let channelColumn: CGFloat
 
-    /// The translate symbol arrived in macOS 14.4.
-    private static let languageSymbol: String = {
-        if #available(macOS 14.4, *) { "translate" } else { "character.bubble" }
-    }()
-
     var body: some View {
         HStack(spacing: 4) {
             HStack(spacing: 0) {
@@ -183,7 +178,7 @@ private struct GuideRow: View {
                         Text(place)
                         if let language = channel.language {
                             Text("·")
-                            Image(systemName: Self.languageSymbol).font(.system(size: 10))
+                            Image(systemName: languageSymbol).font(.system(size: 10))
                             Text(language)
                         }
                     }

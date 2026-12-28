@@ -9,7 +9,6 @@ import com.livenews.core.data.ChannelRepository
 import com.livenews.core.data.GuideSection
 import com.livenews.core.data.UserPrefs
 import com.livenews.core.data.buildSections
-import com.livenews.core.data.locationLabel
 import com.livenews.core.data.placeLabel
 import com.livenews.core.player.DeviceCaps
 import com.livenews.core.player.LivePlayer
@@ -41,7 +40,6 @@ data class SessionState(
     /** Most multi-view tiles this phone can decode at once; < 2 = no multi-view. */
     val multiMax: Int = 0,
 ) {
-    fun location(ch: Channel): String = ch.locationLabel(categoryName(ch))
     fun place(ch: Channel): String = ch.placeLabel(categoryName(ch))
     private fun categoryName(ch: Channel): String = categoryNames[ch.category] ?: ch.category
 }

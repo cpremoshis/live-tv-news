@@ -99,7 +99,7 @@ fun AppScreen(vm: TvViewModel) {
                 InfoBanner(
                     channel = current,
                     logo = state.logos[current.id],
-                    location = state.location(current),
+                    place = state.place(current),
                     isFavorite = current.id in state.favorites,
                 )
             }
