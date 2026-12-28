@@ -10,6 +10,7 @@ import com.livenews.core.data.GuideSection
 import com.livenews.core.data.UserPrefs
 import com.livenews.core.data.buildSections
 import com.livenews.core.data.locationLabel
+import com.livenews.core.data.placeLabel
 import com.livenews.core.player.DeviceCaps
 import com.livenews.core.player.LivePlayer
 import kotlinx.coroutines.CoroutineScope
@@ -40,7 +41,9 @@ data class SessionState(
     /** Most multi-view tiles this phone can decode at once; < 2 = no multi-view. */
     val multiMax: Int = 0,
 ) {
-    fun location(ch: Channel): String = ch.locationLabel(categoryNames[ch.category] ?: ch.category)
+    fun location(ch: Channel): String = ch.locationLabel(categoryName(ch))
+    fun place(ch: Channel): String = ch.placeLabel(categoryName(ch))
+    private fun categoryName(ch: Channel): String = categoryNames[ch.category] ?: ch.category
 }
 
 /**
@@ -123,7 +126,8 @@ class LiveSession(private val app: Application) {
     }
 
     fun tune(ch: Channel) {
-        player.play(ch)
+        // Picking the channel that is already on, while it is paused, starts it again.
+        player.play(ch, force = !player.playWhenReady.value)
         _state.update { it.copy(current = ch) }
         scope.launch { prefs.setLastChannel(ch.id) }
         // Counts as watched once it has stayed on a while, so flicking past doesn't.
@@ -166,6 +170,11 @@ class LiveSession(private val app: Application) {
         scope.launch { prefs.setVideoOff(off) }
     }
 
+    /** Tapped on the video: hold the picture and sound until [resumeLive]. */
+    fun pause() {
+        player.player.pause()
+    }
+
     /** Pick up again at the live edge: after a pause, or after playback was stopped. */
     fun resumeLive() {
         val ch = _state.value.current ?: return
@@ -176,7 +185,7 @@ class LiveSession(private val app: Application) {
     fun onForeground() {
         inBackground = false
         applyVideo()
-        if (!player.player.playWhenReady || player.status.value == com.livenews.core.player.PlaybackStatus.Idle) {
+        if (!player.playWhenReady.value || player.status.value == com.livenews.core.player.PlaybackStatus.Idle) {
             resumeLive()
         }
     }

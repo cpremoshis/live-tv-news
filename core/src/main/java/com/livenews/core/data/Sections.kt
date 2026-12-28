@@ -23,11 +23,11 @@ fun buildSections(lineup: ChannelLineup, favorites: Set<String>): List<GuideSect
     return sections
 }
 
-/**
- * Per-channel location label: its country (or [categoryName] if no country is set), plus its
- * language.
- */
+/** Where the channel is from: its country, or [categoryName] if no country is set. */
+fun Channel.placeLabel(categoryName: String): String = country ?: categoryName
+
+/** One-line label: where the channel is from, plus its language. */
 fun Channel.locationLabel(categoryName: String): String {
-    val place = country ?: categoryName
+    val place = placeLabel(categoryName)
     return if (language != null) "$place  ·  $language" else place
 }

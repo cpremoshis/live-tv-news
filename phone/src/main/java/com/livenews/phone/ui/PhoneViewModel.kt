@@ -190,6 +190,8 @@ class PhoneViewModel(app: Application) : AndroidViewModel(app) {
             mainIndex = channels.indexOfFirst { it.id !in reusable }.takeIf { it >= 0 } ?: 0
             session.tune(channels[mainIndex])
         }
+        // Paused in portrait just before: the grid starts with every tile playing.
+        if (!main.playWhenReady.value) session.resumeLive()
         main.setMaxVideoSize(w, h)
         val players = channels.mapIndexed { i, ch ->
             if (i == mainIndex) null
@@ -205,7 +207,16 @@ class PhoneViewModel(app: Application) : AndroidViewModel(app) {
         _screen.update { it.copy(panel = Panel.None, multi = multi, controlsVisible = false) }
     }
 
-    /** Tap a tile: it gets the sound. */
+    /** Tap a tile: it gets the sound. Tapping the tile that already has it shows the controls. */
+    fun tapTile(index: Int) {
+        if (index == _screen.value.multi?.focus) {
+            toggleControls()
+        } else {
+            hideControls()
+            focusTile(index)
+        }
+    }
+
     fun focusTile(index: Int) {
         val multi = _screen.value.multi ?: return
         if (index == multi.focus || index !in multi.channels.indices) return

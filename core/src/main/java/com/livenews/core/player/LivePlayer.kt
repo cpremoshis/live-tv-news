@@ -114,6 +114,10 @@ class LivePlayer(
     /** Picture to show instead of video while an audio-only channel is loaded. */
     val stillImage: StateFlow<String?> = _stillImage.asStateFlow()
 
+    private val _playWhenReady = MutableStateFlow(true)
+    /** False while paused: by the user, or because another app took the audio. */
+    val playWhenReady: StateFlow<Boolean> = _playWhenReady.asStateFlow()
+
     private var streamIndex = 0
     private var failedRounds = 0
     private var retryJob: Job? = null
@@ -121,6 +125,10 @@ class LivePlayer(
     private var stopped = false
 
     private val listener = object : Player.Listener {
+        override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+            _playWhenReady.value = playWhenReady
+        }
+
         override fun onPlaybackStateChanged(playbackState: Int) {
             when (playbackState) {
                 Player.STATE_BUFFERING ->
@@ -199,6 +207,8 @@ class LivePlayer(
         streamIndex = 0
         failedRounds = 0
         startCurrent()
+        // Only here, not in load(): a reconnect after an error must not undo a pause.
+        player.play()
     }
 
     /** Called when the app goes to the background: frees the decoder and network. */
@@ -315,7 +325,6 @@ class LivePlayer(
                 .build()
         )
         player.prepare()
-        player.play()
     }
 
     /**

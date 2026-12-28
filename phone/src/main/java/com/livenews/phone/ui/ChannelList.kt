@@ -200,7 +200,7 @@ private fun GuideList(
                     val row = @Composable { modifier: Modifier ->
                         ChannelRow(
                             channel = ch,
-                            location = state.location(ch),
+                            place = state.place(ch),
                             playing = picks == null && ch.id == state.current?.id,
                             favorite = ch.id in state.favorites,
                             pick = picks?.let { p -> p.indexOf(ch.id).takeIf { it >= 0 }?.plus(1) ?: 0 },
@@ -340,7 +340,7 @@ private fun SwipeButton(icon: ImageVector, label: String, color: Color, onClick:
 @Composable
 private fun ChannelRow(
     channel: Channel,
-    location: String,
+    place: String,
     playing: Boolean,
     favorite: Boolean,
     pick: Int?,
@@ -379,7 +379,20 @@ private fun ChannelRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 BroadcastIcon(Palette.TextDim, size = 12.dp)
                 Spacer(Modifier.width(5.dp))
-                Text(location, color = Palette.TextDim, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    place,
+                    color = Palette.TextDim,
+                    fontSize = 13.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                channel.language?.let { language ->
+                    Text("  ·  ", color = Palette.TextDim, fontSize = 13.sp, maxLines = 1)
+                    Icon(AppIcons.Translate, null, tint = Palette.TextDim, modifier = Modifier.size(13.dp))
+                    Spacer(Modifier.width(5.dp))
+                    Text(language, color = Palette.TextDim, fontSize = 13.sp, maxLines = 1)
+                }
             }
         }
         when {

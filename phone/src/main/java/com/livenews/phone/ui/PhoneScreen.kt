@@ -111,6 +111,7 @@ private fun PortraitScreen(vm: PhoneViewModel, state: SessionState, actions: Scr
             videoOff = state.videoOff,
             compact = false,
             onResume = vm.session::resumeLive,
+            onPause = vm.session::pause,
             modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f),
         )
         Row(
@@ -335,7 +336,7 @@ private fun Modifier.tileAt(layout: MultiLayout, index: Int): Modifier {
     return this.offset(p.x, p.y).size(layout.tileWidth, layout.tileHeight)
 }
 
-/** Tap a tile for its sound (and the controls); double-tap to watch it full screen. */
+/** Tap a tile for its sound, tap it again for the controls; double-tap to watch it full screen. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun MultiViewScreen(vm: PhoneViewModel, state: SessionState, screen: ScreenState) {
@@ -357,7 +358,7 @@ private fun MultiViewScreen(vm: PhoneViewModel, state: SessionState, screen: Scr
                         .combinedClickable(
                             interactionSource = null,
                             indication = null,
-                            onClick = { vm.focusTile(i); vm.showControls() },
+                            onClick = { vm.tapTile(i) },
                             onDoubleClick = { vm.focusTile(i); vm.leaveMulti() },
                         ),
                 )

@@ -17,7 +17,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -30,7 +30,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.compose.PlayerSurface
 import androidx.media3.ui.compose.SURFACE_TYPE_SURFACE_VIEW
@@ -43,11 +42,15 @@ import coil3.size.Size
 import com.livenews.core.data.Channel
 import com.livenews.core.player.LivePlayer
 import com.livenews.core.player.PlaybackStatus
+import kotlinx.coroutines.delay
+
+private const val PAUSE_ICON_MS = 700L
 
 /**
  * The live video, letterboxed to its aspect ratio, with loading / retry status on top.
  * An audio-only channel shows its artwork; with video switched off, the channel's logo.
- * A paused stream (from the notification, or another app taking the audio) shows a play button.
+ * A paused stream shows a play button. With [onPause] set, a tap anywhere pauses or resumes;
+ * streams are also paused from the notification, or by another app taking the audio.
  */
 @OptIn(UnstableApi::class)
 @Composable
@@ -58,22 +61,36 @@ fun VideoPane(
     compact: Boolean,
     onResume: () -> Unit,
     modifier: Modifier = Modifier,
+    onPause: (() -> Unit)? = null,
 ) {
     val status by player.status.collectAsStateWithLifecycle()
     val stillImage by player.stillImage.collectAsStateWithLifecycle()
     val presentation = rememberPresentationState(player.player)
-    var playWhenReady by remember(player) { mutableStateOf(player.player.playWhenReady) }
-    DisposableEffect(player) {
-        val listener = object : Player.Listener {
-            override fun onPlayWhenReadyChanged(ready: Boolean, reason: Int) {
-                playWhenReady = ready
-            }
+    val playWhenReady by player.playWhenReady.collectAsStateWithLifecycle()
+    // Just paused by a tap: the pause icon shows briefly before the play button takes its place.
+    var justPaused by remember(player) { mutableStateOf(false) }
+    LaunchedEffect(justPaused, playWhenReady) {
+        if (playWhenReady) {
+            justPaused = false
+        } else if (justPaused) {
+            delay(PAUSE_ICON_MS)
+            justPaused = false
         }
-        player.player.addListener(listener)
-        onDispose { player.player.removeListener(listener) }
+    }
+    val tapToPause = if (onPause == null) Modifier else Modifier.clickable(
+        interactionSource = null,
+        indication = null,
+        onClickLabel = if (playWhenReady) "Pause" else "Play",
+    ) {
+        if (playWhenReady && status != PlaybackStatus.Idle) {
+            onPause()
+            justPaused = true
+        } else {
+            onResume()
+        }
     }
 
-    Box(modifier.clipToBounds().background(Color.Black), contentAlignment = Alignment.Center) {
+    Box(modifier.then(tapToPause).clipToBounds().background(Color.Black), contentAlignment = Alignment.Center) {
         PlayerSurface(
             player = player.player,
             surfaceType = SURFACE_TYPE_SURFACE_VIEW,
@@ -97,6 +114,20 @@ fun VideoPane(
             videoOff && channel != null -> VideoOffCard(channel, compact)
         }
         when {
+            status != PlaybackStatus.Idle && !playWhenReady -> Box(
+                Modifier
+                    .size(if (compact) 44.dp else 64.dp)
+                    .background(Palette.Background, CircleShape)
+                    .clickable(onClick = onResume),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    if (justPaused) AppIcons.Pause else AppIcons.Play,
+                    if (justPaused) "Paused" else "Play",
+                    tint = Palette.Text,
+                    modifier = Modifier.size(if (compact) 26.dp else 36.dp),
+                )
+            }
             status is PlaybackStatus.Retrying -> Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -108,15 +139,6 @@ fun VideoPane(
                     color = Palette.TextDim,
                     fontSize = if (compact) 11.sp else 14.sp,
                 )
-            }
-            status != PlaybackStatus.Idle && !playWhenReady -> Box(
-                Modifier
-                    .size(if (compact) 44.dp else 64.dp)
-                    .background(Palette.Background, CircleShape)
-                    .clickable(onClick = onResume),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(AppIcons.Play, "Play", tint = Palette.Text, modifier = Modifier.size(if (compact) 26.dp else 36.dp))
             }
             status == PlaybackStatus.Loading ->
                 if (compact) Text("Loading…", color = Palette.TextDim, fontSize = 13.sp)

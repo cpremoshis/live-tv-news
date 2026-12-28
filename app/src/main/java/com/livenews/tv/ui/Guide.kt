@@ -207,7 +207,7 @@ fun GuideScreen(
                         is GuideItem.ChannelRow -> GuideRow(
                             channel = item.channel,
                             logo = state.logos[item.channel.id],
-                            location = state.location(item.channel),
+                            place = state.place(item.channel),
                             isFavorite = item.channel.id in state.favorites,
                             isPlaying = item.channel.id == state.current?.id,
                             focusRequester = requesters.getValue(item.key),
@@ -343,7 +343,7 @@ private fun DetailsPanel(
 private fun GuideRow(
     channel: Channel,
     logo: String?,
-    location: String,
+    place: String,
     isFavorite: Boolean,
     isPlaying: Boolean,
     focusRequester: FocusRequester,
@@ -430,7 +430,13 @@ private fun GuideRow(
                         Text("Live coverage  ·  ", fontSize = 12.sp, maxLines = 1, color = subColor)
                         BroadcastIcon(color = subColor, size = 12.dp)
                         Spacer(Modifier.width(5.dp))
-                        Text(location, fontSize = 12.sp, maxLines = 1, color = subColor)
+                        Text(place, fontSize = 12.sp, maxLines = 1, color = subColor)
+                        channel.language?.let { language ->
+                            Text("  ·  ", fontSize = 12.sp, maxLines = 1, color = subColor)
+                            LanguageIcon(color = subColor, size = 12.dp)
+                            Spacer(Modifier.width(5.dp))
+                            Text(language, fontSize = 12.sp, maxLines = 1, color = subColor)
+                        }
                     }
                 }
                 if (isPlaying) LiveBadge()

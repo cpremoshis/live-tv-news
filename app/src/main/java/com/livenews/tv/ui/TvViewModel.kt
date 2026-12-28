@@ -11,6 +11,7 @@ import com.livenews.core.data.FAVORITES_SECTION_ID
 import com.livenews.core.data.GuideSection
 import com.livenews.core.data.buildSections
 import com.livenews.core.data.locationLabel
+import com.livenews.core.data.placeLabel
 import com.livenews.core.data.ChannelRepository
 import com.livenews.core.data.UserPrefs
 import com.livenews.core.player.DeviceCaps
@@ -71,6 +72,9 @@ data class UiState(
      * language.
      */
     fun location(ch: Channel): String = ch.locationLabel(categoryName(ch))
+
+    /** Just the country (or category), for the guide rows, which show the language separately. */
+    fun place(ch: Channel): String = ch.placeLabel(categoryName(ch))
 }
 
 class TvViewModel(app: Application) : AndroidViewModel(app) {

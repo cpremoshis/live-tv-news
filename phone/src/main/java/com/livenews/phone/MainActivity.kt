@@ -45,8 +45,10 @@ class MainActivity : ComponentActivity(), ScreenActions {
     private var controller: ListenableFuture<MediaController>? = null
 
     private var inPip by mutableStateOf(false)
-    /** Whether leaving the app now should open a PiP window (video is showing). */
+    /** Whether a PiP window can open now (video is showing). */
     private var canPip = false
+    /** Whether going home opens the PiP window by itself: not while paused. */
+    private var autoPip = false
     /** The PiP window went away without the app coming back: the user closed it. */
     private var pipClosedPending = false
 
@@ -70,6 +72,7 @@ class MainActivity : ComponentActivity(), ScreenActions {
                 val state by vm.session.state.collectAsStateWithLifecycle()
                 val screen by vm.screen.collectAsStateWithLifecycle()
                 val status by vm.session.player.status.collectAsStateWithLifecycle()
+                val playWhenReady by vm.session.player.playWhenReady.collectAsStateWithLifecycle()
                 val videoShowing = !state.videoOff && state.current?.audioOnly == false && status != PlaybackStatus.Idle
 
                 // Full screen hides the status and navigation bars; a swipe from the edge shows them.
@@ -81,10 +84,12 @@ class MainActivity : ComponentActivity(), ScreenActions {
                 }
                 // Multi-view only exists sideways.
                 LaunchedEffect(screen.multi != null) { rotation.setMultiViewLock(screen.multi != null) }
-                LaunchedEffect(videoShowing) { updatePip(videoShowing) }
-                // The screen may sleep while only audio plays.
+                LaunchedEffect(videoShowing, playWhenReady) { updatePip(videoShowing, playWhenReady) }
+                // The screen may sleep while only audio plays, or while paused. Other multi-view
+                // tiles keep playing when the main player is paused.
+                val keepOn = videoShowing && (playWhenReady || screen.multi != null)
                 val view = LocalView.current
-                SideEffect { view.keepScreenOn = videoShowing }
+                SideEffect { view.keepScreenOn = keepOn }
 
                 PhoneScreen(vm, landscape, inPip, this@MainActivity)
             }
@@ -123,21 +128,22 @@ class MainActivity : ComponentActivity(), ScreenActions {
             .setAspectRatio(Rational(16, 9))
             .apply {
                 if (Build.VERSION.SDK_INT >= 31) {
-                    setAutoEnterEnabled(canPip)
+                    setAutoEnterEnabled(autoPip)
                     setSeamlessResizeEnabled(false)
                 }
             }
             .build()
 
-    private fun updatePip(videoShowing: Boolean) {
+    private fun updatePip(videoShowing: Boolean, playing: Boolean) {
         canPip = videoShowing
+        autoPip = videoShowing && playing
         // Android 12+ opens PiP by itself on the way home, with a smoother animation.
         if (Build.VERSION.SDK_INT >= 31) setPictureInPictureParams(pipParams())
     }
 
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
-        if (Build.VERSION.SDK_INT < 31) enterPip()
+        if (Build.VERSION.SDK_INT < 31 && autoPip) enterPip()
     }
 
     /** PiP shows a single channel with no controls. */

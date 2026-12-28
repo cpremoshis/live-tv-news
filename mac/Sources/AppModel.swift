@@ -110,8 +110,12 @@ final class AppModel {
     }
 
     func location(_ ch: Channel) -> String {
-        let place = ch.country ?? categories.first { $0.id == ch.category }?.name ?? ch.category
-        return ch.language.map { "\(place)  ·  \($0)" } ?? place
+        ch.language.map { "\(place(ch))  ·  \($0)" } ?? place(ch)
+    }
+
+    /// Just the country (or category), for the guide rows, which show the language separately.
+    func place(_ ch: Channel) -> String {
+        ch.country ?? categories.first { $0.id == ch.category }?.name ?? ch.category
     }
 
     // MARK: - Watching

@@ -34,7 +34,7 @@ struct GuideView: View {
         ChannelRows(model: model, headerInset: 0, bottomInset: Metrics.margin) { channel, highlighted in
             GuideRow(
                 channel: channel,
-                location: model.location(channel),
+                place: model.place(channel),
                 highlighted: highlighted,
                 favorite: model.favorites.contains(channel.id),
                 playing: channel.id == model.current?.id,
@@ -146,11 +146,16 @@ private struct SectionTabs: View {
 
 private struct GuideRow: View {
     let channel: Channel
-    let location: String
+    let place: String
     let highlighted: Bool
     let favorite: Bool
     let playing: Bool
     let channelColumn: CGFloat
+
+    /// The translate symbol arrived in macOS 14.4.
+    private static let languageSymbol: String = {
+        if #available(macOS 14.4, *) { "translate" } else { "character.bubble" }
+    }()
 
     var body: some View {
         HStack(spacing: 4) {
@@ -175,7 +180,12 @@ private struct GuideRow: View {
                     HStack(spacing: 5) {
                         Text("Live coverage  ·")
                         Image(systemName: "antenna.radiowaves.left.and.right").font(.system(size: 10))
-                        Text(location)
+                        Text(place)
+                        if let language = channel.language {
+                            Text("·")
+                            Image(systemName: Self.languageSymbol).font(.system(size: 10))
+                            Text(language)
+                        }
                     }
                     .font(.system(size: 12))
                     .foregroundStyle(highlighted ? Palette.subOnHighlight : Palette.textDim)
